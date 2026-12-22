@@ -10,25 +10,25 @@
 
 # Planerix Business Experts
 
-**Start with a public business link, a question or a redacted report.** Beauty Pro, REST Pro and LEG Pro help you decide what to fix first. Try the [1.2 example pack](https://raw.githubusercontent.com/Planerix/planerix-experts/main/downloads/1.2.0/Planerix-Pro-Examples-1.2.0.zip) with five CSV files and an offline interactive preview of 33 synthetic cases.
+**Start with a public business link, a question or a redacted report.** Beauty Pro, REST Pro and LEG Pro help you decide what to fix first. Try the [1.2 example pack](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0/Planerix-Pro-Examples-1.2.0.zip) with five CSV files and an offline interactive preview of 33 synthetic cases.
 
 ## Choose a plugin
 
 | ChatGPT Personal | What you can check | Download | MCP video |
 | :--- | :--- | :--- | :--- |
-| **Beauty Pro** | Visit margins, loyalty rewards and unused capacity | [Beauty ZIP](https://raw.githubusercontent.com/Planerix/planerix-experts/main/downloads/1.2.0/Planerix-Beauty-Pro-Personal.zip) | [Watch 1:29](https://beauty-mcp.planerix.com/review/f8528a049918fa3d782b.webm) |
-| **REST Pro** | Menu costs, campaign lift, paid checks and refunds | [REST ZIP](https://raw.githubusercontent.com/Planerix/planerix-experts/main/downloads/1.2.0/Planerix-REST-Pro-Personal.zip) | [Watch 1:29](https://rest-mcp.planerix.com/review/eba052722de951db4bb3.webm) |
-| **LEG Pro** | Invoices, VAT by supplied rate and cash reserves | [LEG ZIP](https://raw.githubusercontent.com/Planerix/planerix-experts/main/downloads/1.2.0/Planerix-LEG-Pro-Personal.zip) | [Watch 1:29](https://leg-mcp.planerix.com/review/9994b2f773ca6c6f08fc.webm) |
+| **Beauty Pro** | Visit margins, loyalty rewards and unused capacity | [Beauty ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0/Planerix-Beauty-Pro-Personal.zip) | [Watch 1:29](https://beauty-mcp.planerix.com/review/f8528a049918fa3d782b.webm) |
+| **REST Pro** | Menu costs, campaign lift, paid checks and refunds | [REST ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0/Planerix-REST-Pro-Personal.zip) | [Watch 1:29](https://rest-mcp.planerix.com/review/eba052722de951db4bb3.webm) |
+| **LEG Pro** | Invoices, VAT by supplied rate and cash reserves | [LEG ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0/Planerix-LEG-Pro-Personal.zip) | [Watch 1:29](https://leg-mcp.planerix.com/review/9994b2f773ca6c6f08fc.webm) |
 
 **Install in ChatGPT** — Download one ZIP and keep it compressed. In [Plugins](https://chatgpt.com/plugins), if your account supports ZIP import, choose **Add → Upload plugin archive**. Select the ZIP, add and connect it, then start a new chat. You can also read the instructions for [Beauty](docs/personal/beauty.md), [REST](docs/personal/rest.md) or [LEG](docs/personal/leg.md) before installing.
 
-The [Personal downloads](downloads/1.2.0) use anonymized inputs in your chat. File analysis, web search and scheduling depend on the features your host makes available. They have no connection to Planerix, your bank or your booking system. The videos replay the original 1.0 Model Context Protocol (MCP) tools with synthetic inputs. Each shows five calculations and three cases where the tool rejects incomplete or inconsistent inputs.
+The [Personal downloads](https://github.com/Planerix/planerix-experts/releases/tag/pro-personal-v1.2.0) use anonymized inputs in your chat. File analysis, web search and scheduling depend on the features your host makes available. They have no connection to Planerix, your bank or your booking system. The videos replay the original 1.0 Model Context Protocol (MCP) tools with synthetic inputs. Each shows five calculations and three cases where the tool rejects incomplete or inconsistent inputs.
 
 ## New in 1.2 · Review what changed
 
 Ask **“Turn this report into a portable company snapshot. Which experiment should we check next?”** Keep the snapshot and bring it back with your next redacted report. Each plugin can now track the decision, baseline, target, result and source. No background sync or model training.
 
-[Download the offline review card](https://raw.githubusercontent.com/Planerix/planerix-experts/main/downloads/1.2.0/Planerix-Review.html) and open it locally. Try one of three synthetic examples. Change the values and export a private JSON file to resume one metric later. The optional priority score uses your evidence ratings and previous target attainment. A higher score does not prove a business effect.
+[Download the offline review card](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0/Planerix-Review.html) and open it locally. Try one of three synthetic examples. Change the values and export a private JSON file to resume one metric later. The optional priority score uses your evidence ratings and previous target attainment. A higher score does not prove a business effect.
 
 | Workflow | Example | Decision |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Ask **“Turn this report into a portable company snapshot. Which experiment sho
 | [VAT · Which basis applies?](examples/vat-lines.csv) | With the supplied fictional rates and a credit applied once, 1,400 PLN net plus 247 PLN VAT gives 1,647 PLN gross. |
 | [Plan · Can capacity cover the target?](examples/monthly-plan.csv) | Break-even needs 100 units. The target needs 130 and the team can handle only 120. |
 
-[Five walkthroughs](examples/START-HERE.md) · [Download the interactive examples](https://raw.githubusercontent.com/Planerix/planerix-experts/main/downloads/1.2.0/Planerix-Pro-Examples-1.2.0.zip) · [Previous Personal ZIPs](https://github.com/Planerix/planerix-experts/releases/tag/pro-personal-v1.1.0)
+[Five walkthroughs](examples/START-HERE.md) · [Download the interactive examples](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0/Planerix-Pro-Examples-1.2.0.zip) · [Previous Personal ZIPs](https://github.com/Planerix/planerix-experts/releases/tag/pro-personal-v1.1.0)
 
 The separate offline preview uses precomputed examples and adjustable assumptions. The Personal plugins provide instructions for ChatGPT. They do not install the interactive MCP interface or connect to live business accounts.
 

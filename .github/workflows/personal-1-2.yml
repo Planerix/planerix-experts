@@ -1,25 +1,27 @@
-name: Publish verified Personal 1.2.0
+name: Check public Personal 1.2.0 downloads
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/personal-1-2.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  publish:
-    if: github.repository == 'Planerix/planerix-experts' && github.ref == 'refs/heads/main'
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify the five downloads and publish
-        working-directory: downloads/1.2.0
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Fetch public release assets and compare with the packaged checksums
         run: |
           set -eu
+          base=https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.2.0
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 "$base/SHA256SUMS" -o SHA256SUMS
+          cmp SHA256SUMS "$GITHUB_WORKSPACE/downloads/1.2.0/SHA256SUMS"
+          for file in Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.2.0.zip Planerix-Review.html; do
+            curl -fsSL --retry 3 "$base/$file" -o "$file"
+          done
           sha256sum --strict -c SHA256SUMS
           for archive in *.zip; do unzip -tq "$archive"; done
-          gh release create pro-personal-v1.2.0 --target "$GITHUB_SHA" --title "Planerix Pro Personal 1.2.0 · From baseline to outcome" --notes "Beauty, REST and LEG now support portable company snapshots, experiment tracking and evidence checks. Install one Personal ZIP. Open Planerix-Review.html locally to compare a target with an observed result and export one review as JSON. The separate examples ZIP includes five CSVs and both offline tools. No Planerix account connection, automatic memory or training. The MCP directory submissions are unchanged." Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.2.0.zip Planerix-Review.html SHA256SUMS
