@@ -10,6 +10,10 @@
 
 # Planerix Business Experts
 
+**22 Dec 2026 · [Planerix Pro Personal 1.4 for ChatGPT](docs/news/planerix-pro-1.4.md)**
+
+Would you repeat a restaurant promotion that brought in 20 more buyers but left 500 PLN less? Try this and two more questions for salon owners and bookkeeping teams.
+
 **Start with a public business link, a question or a redacted report.** Beauty Pro, REST Pro and LEG Pro help you decide what to fix first. Try the [1.4 example pack](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.4.0/Planerix-Pro-Examples-1.4.0.zip) with five CSV files and an offline interactive preview of 33 synthetic cases.
 
 ## Choose a plugin
