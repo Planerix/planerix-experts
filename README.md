@@ -2,6 +2,8 @@
 
 Which sales can you tie to a campaign? Did a busier week leave less after ingredients? How many appointments actually happened after rescheduling? This collection of eight English workflows helps owners, operators, marketers and bookkeeping teams work through those questions. They can answer in the language you use.
 
+[Download the ChatGPT and Claude editions and try the six-report example](https://github.com/Planerix/planerix-experts/releases/latest). These are direct downloads from Planerix.
+
 ## A first review
 
 Paste the relevant redacted rows as labelled tables directly in one request. Include stable anonymous IDs and the reporting date. This edition works on the figures you provide in the request and does not extract attachments or review chat history.

@@ -49,7 +49,7 @@ Use captured or posted customer and supplier payments with the correct direction
 
 ### Present the balance
 
-Use face amount F and valid credits C on one basis. Net obligation O = F − C. Let P be verified cash allocated after refunds. Mark D true only for an eligible issued KSeF or issuer record declaring full payment with a valid payment date by cutoff. Compute separately:
+Use face amount F and valid credits C on one basis. Net obligation O = F − C. Let P be verified cash allocated after refunds. Mark D true only for an eligible issued KSeF or issuer record declaring full payment with a valid payment date by cutoff. Report each of these measures separately.
 
 - Effective settlement = max(P, O if D else 0).
 - Open amount = max(O − effective settlement, 0). Overpayment = max(effective settlement − O, 0).
@@ -71,7 +71,7 @@ Map local labels before joining. For example, “paragon” is a receipt, “zal
 
 Partition by organization, product, branch or book and upstream system. Require an explicit crosswalk for records across systems or between a branch and LEG. Prefix keys with entity type and scope. Preserve leading zeros. Never merge across businesses. Within each scope deduplicate identical retransmissions by immutable event ID. Preserve provenance for every copy. If the payload differs, resolve using a dated source version that existed by cutoff. Hold conflicting versions without an authoritative winner. A reschedule revises a visit. A refund or reversal is a new event pointing back to an original. Dependent clients and payers can be different people.
 
-Choose a canonical source per measure. Prefer settled tenders for cash, documented sale lines for recognized sales on the specified sales basis, service logs for completion, posted inventory movements for consumption and ad invoices or platform spend reports for cost. Preserve disagreement with a summary as a residual. Never add an order, its receipt, the bank deposit and the invoice as four sales.
+Choose a canonical source per measure. Prefer settled tenders for cash, documented sale lines for recognized sales on the specified sales basis, service logs for completion, posted inventory movements for consumption and ad invoices or platform spend reports for cost. Report processor captures less valid linked refunds as net captures if that is the strongest evidence available. State the basis. A capture does not establish a bank settlement. Without a verified payout allocation, leave the bank reconciliation open. Preserve disagreement with a summary as a residual. Never add an order, its receipt, the bank deposit and the invoice as four sales.
 
 ## 3. Prove links before computing
 
@@ -79,7 +79,7 @@ Use an explicit foreign key, unique immutable provider link, valid allocation or
 
 Classify links as confirmed, candidate, rejected or superseded. Only confirmed current links support factual paths. Keep allocation by a marketing model in its own table. Confidence, proximity and search relevance are never monetary weights or evidence of causation. An aggregate cannot identify an individual customer, creative or payment.
 
-Typical paths, only where supported:
+Build paths like these only when the evidence supports every step.
 
 - Campaign → ad revision → click or conversation → proposal → reservation → attended service → sale → payment → refund.
 - Staff shift → appointment → service line → material debit → stock lot → delivery → supplier document → cash allocation.
@@ -90,7 +90,7 @@ Typical paths, only where supported:
 
 Pre-aggregate each child ledger by its own primary key before joining. Validate that one payment’s allocations never exceed available cash and that item splits conserve quantity and value. Compare distinct IDs and control totals before and after each join. If there is a discrepancy, isolate the offending component, state the affected sum and continue with valid components. If no rows are linkable, provide a reconciliation by source plus the missing bridge.
 
-For each currency, date basis and cohort, reconcile observed valid amount = confirmed linked amount + unlinked amount. List conflicted and invalid inputs outside that perimeter. Report count coverage and amount coverage separately, both with denominators. Show gross receipts and refunds independently if netting hides gaps. For unknown or zero denominators return “unavailable”. Compute a ratio on totals, never average branch percentages. Keep exact arithmetic until display.
+For each currency, date basis and cohort, reconcile observed valid amount = confirmed linked amount + unlinked amount. List conflicted and invalid inputs outside that perimeter. Report count coverage and amount coverage separately, both with denominators. Show gross receipts and refunds independently if netting hides gaps. For unknown or zero denominators return “unavailable”. Compute a ratio on totals, never average branch percentages. Keep exact arithmetic until display. Use decimal arithmetic for money and round once at the stated precision. Preserve original ledger amounts when displaying a percentage.
 
 For multi-source results include a compact path with source citations and an auditable set of tables. If large, provide the full machine-readable output when supported, otherwise paginate with counts and a continuation key. Never call a sample complete.
 
