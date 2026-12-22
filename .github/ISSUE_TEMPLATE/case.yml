@@ -1,0 +1,43 @@
+name: Suggest a case or report a discrepancy
+description: Help improve a Planerix workflow using invented figures.
+title: "[Case] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use only fictional figures and short anonymous IDs.
+        Do not attach real invoices, screenshots, account data, messages or credentials.
+        For private support, contact help@planerix.com.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - Beauty Pro Personal
+        - REST Pro Personal
+        - LEG Pro Personal
+        - Business Experts for ChatGPT
+        - Business Experts for Claude Code
+        - MCP walkthrough
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What are you trying to decide?
+      description: Include the version and the smallest fictional example that demonstrates the issue.
+      placeholder: "A 100 PLN payment has a 30 PLN refund. A separate 70 PLN bank line has no reference."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should the workflow show?
+      placeholder: "70 PLN retained. Bank settlement still needs evidence."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What did you see instead?
+      description: If relevant, include the unexpected result or the missing check.
