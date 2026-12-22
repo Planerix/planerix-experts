@@ -25,6 +25,13 @@ For selected CSV, spreadsheet or readable PDF verify heading, period, duplicates
 
 Track unmatched settlement balance in PLN at equivalent cutoffs. Sum absolute unresolved remainders on the statement side once per unique entry after verified allocations. Do not net opposite signs or add invoice-side amounts. Lower is better, amounts must be nonnegative. Example 200 and 150 open gives 350, down 1,050 and 150 below the ceiling. Check false matches. Never infer settlement from amount alone or certify tax compliance.
 
+## Outcome journal 1.3
+
+For multiple months use the offline journal or a selected JSON array of records. Each record has exactly action (one of references, allocation, exceptions), review (the single review below), verified (boolean, true only after checking the source and comparability), guardrail (clear, breached or unknown). Agree on a guardrail such as incorrect matches before the test. Use one organization per file with a unique location code. Confirm the scope before combining uploads. Up to 500 records. One observation per action and month. Ignore identical entries and stop on conflicting revisions. Do not copy identities.
+
+For journal comparisons replace user-entered wins and trials in the scoring formula with counts from earlier verified months of the same product, location and action with known guardrail. Count a win only when the target was reached and guardrail clear. Pause for a breach and request evidence for unknowns. Keep later months out of every baseline. Show the evidence chain from location through action and month to report and observed outcome. The separate offline tool ranks up to three past cases using numeric cosine similarity. Only quote scores you actually computed. Never imply automatic storage, cloud access or model training.
+
+
 ## Return a compact card
 
 Show decision, actual, baseline, absolute delta, target gap, unit and evidence. Use percentage points for rate differences. Withhold relative changes for zero or negative baseline. Withhold attainment for missing or incomparable data or zero evidence. A target hit does not demonstrate causality. For an intervention request a matched comparison or randomized control, consistent exposure and costs. Record adverse guardrail outcomes even when the target is met. Do not recommend scaling from a before/after comparison alone.

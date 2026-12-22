@@ -1,0 +1,85 @@
+name: Test and release Personal 1.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/personal-1-3.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify the owner-only MCP preview using synthetic accounts
+        working-directory: connected
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Check ZIPs and exercise all three journals in Chrome
+        working-directory: downloads/1.3.0
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          for archive in *.zip; do unzip -tq "$archive"; done
+          python3 - <<'PY'
+          from pathlib import Path
+          html=Path('Planerix-Review.html').read_text()
+          tests="""
+          for (const [product,delta] of Object.entries({beauty:8,rest:-1,leg:-1050})) {
+            entries=[]
+            el('product').value=product
+            el('product').dispatchEvent(new Event('change'))
+            if(el('delta').textContent!==String(delta))throw Error('wrong delta')
+            el('verified').checked=true
+            el('guard').value='clear'
+            el('append').click()
+            el('append').click()
+            if(entries.length!==1)throw Error('duplicate or rejected')
+            entries=historyEngine.merge(JSON.parse(JSON.stringify(entries)))
+            el('period').value='2026-12'
+            el('guard').value='breached'
+            el('compare').click()
+            if(!el('result').textContent.includes('of 1')||!el('note').textContent.includes('Pause'))throw Error('history')
+            el('scope').value='B2'
+            el('append').click()
+            if(entries.length!==1||!el('result').textContent.includes('location'))throw Error('isolation')
+            el('rows').firstChild.firstChild.click()
+            if(el('scope').value!=='B1')throw Error('restore')
+            el('actual').value=''
+            draw()
+            if(el('status').textContent!=='Unverified')throw Error('missing')
+          }
+          document.body.dataset.result='passed'
+          """
+          Path('smoke.html').write_text(html.replace('</script>',tests+'</script>'))
+          PY
+          google-chrome --headless --disable-gpu --disable-background-networking --dump-dom "file://$PWD/smoke.html" > rendered.html
+          grep -q 'data-result="passed"' rendered.html
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish Personal 1.3.0
+        working-directory: downloads/1.3.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          gh release create pro-personal-v1.3.0 --target "$GITHUB_SHA" --title "Planerix Pro Personal 1.3.0 · Outcome journals" --notes "Compare earlier verified months, trace a result to its source and check guardrails. Install one Personal ZIP. Open Planerix-Review.html offline to export or restore a journal. The examples ZIP includes synthetic cases. The separate [local MCP preview](https://github.com/Planerix/planerix-experts/tree/pro-personal-v1.3.0/connected) was tested with mock membership responses. Personal has no account connection, cloud storage or automatic training." Planerix-*.zip Planerix-Review.html SHA256SUMS
+          mkdir "$RUNNER_TEMP/public"
+          cp SHA256SUMS "$RUNNER_TEMP/expected"
+          cd "$RUNNER_TEMP/public"
+          for file in SHA256SUMS Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.3.0.zip Planerix-Review.html; do
+            curl -fsSL --retry 3 "https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.3.0/$file" -o "$file"
+          done
+          cmp SHA256SUMS ../expected
+          sha256sum --strict -c SHA256SUMS

@@ -4,9 +4,9 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:900px;padding:4vw;color:#14243e;background:#f4f6fb;font:16px/1.5 system-ui}header{font-weight:750;letter-spacing:2px;color:var(--ink)}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;letter-spacing:-.04em}section,article{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;padding:22px;border-radius:20px;margin:18px 0;background:white}article{background:linear-gradient(115deg,#101d39,var(--ink));color:white}strong{display:block;font-size:23px}label,small{font-size:14px}input,select,button{padding:10px;font:inherit;width:100%;border:1px solid #c8d2e3;border-radius:9px;background:white;color:inherit}button{background:var(--ink);color:white;cursor:pointer;width:auto}button:disabled{opacity:.45}input[type=checkbox]{width:auto}#note{font-weight:650}summary{cursor:pointer}
 </style>
-<header>PLANERIX / PERSONAL 1.2</header><h1>Did the experiment work?</h1>
+<header>PLANERIX / PERSONAL 1.3</header><h1>Did the experiment work?</h1>
 <select id="product" aria-label="Choose a synthetic example"><option value="beauty">Beauty Pro · Synthetic example</option><option value="rest">REST Pro · Synthetic example</option><option value="leg">LEG Pro · Synthetic example</option></select>
-<p id="title"></p><article aria-live="polite"><div>Observed result<strong id="status"></strong></div><div>Change vs baseline<strong id="delta"></strong></div><div>Review priority / 100<strong id="score"></strong></div></article>
+<p id="title"></p><article aria-live="polite"><div>Observed result<strong id="status"></strong></div><div>Change vs baseline<strong id="delta"></strong></div><div>Priority / 100<strong id="score"></strong></div></article>
 <p id="note" role="status"></p>
 <section id="values"></section>
 <label><input id="comparable" type="checkbox"> I checked the source, location, currency, definitions and comparable periods.</label>
@@ -14,6 +14,16 @@
 Ratings range from 0 to 100. Priority uses 30% relevance, 25% evidence, 20% past target attainment, 15% freshness and 10% fit. Prior attainment uses (wins + 1) / (trials + 2). Exclude this review. A score ranks review candidates within a scope. It cannot establish causation or predict profit.</details>
 <p><button id="save">Export review JSON</button></p><label>Restore one review from your device<input type="file" id="file" accept=".json"></label>
 <p><small>Offline · No automatic storage. Switching examples resets the form. Use anonymous codes only. The JSON contains business figures. Keep it private. LEG tracks reconciliation work only.</small></p>
+<hr><h2>Outcome journal · <span id="count"></span></h2>
+<p>Choose one location per journal. The form above accepts a single 1.2 review. To start from scratch, replace all example values including the evidence ratings. The journal recomputes prior counts, ignoring manual wins and trials.</p>
+<section><label>Action<select id="action"></select></label><label>Guardrail<select id="guard"><option value="unknown">Unknown</option><option value="clear">Clear</option><option value="breached">Breached</option></select></label>
+<label><input type="checkbox" id="verified"> I verified the result against the report</label></section>
+<button id="compare">Compare</button> <button id="append">Add month</button>
+<p id="result" style="white-space:pre-line" role="status"></p><div id="rows"></div>
+<p><button id="export">Export journal</button> <button id="reset">Clear journal</button></p>
+<label>Merge a saved journal<input type="file" id="restore" accept=".json"></label>
+<p><small>Up to three earlier verified months with known guardrails are ranked by cosine similarity of numeric inputs. Similarity does not establish cause. Entries stay in this tab until closed or cleared. Export to keep them.</small></p>
+
 <script>
 'use strict'
 const presets = {
@@ -57,24 +67,147 @@ function read(){
  }return p
 }
 function draw(){
+ el('result').textContent=''
+
  try{const p=read(),r=assess(p),a=presets[p.product]
  el('title').textContent=a[1]+' · '+a[0]+' ('+a[3]+')'
  for(const k of ['status','delta','score'])el(k).textContent=r[k]??'—'
- el('note').textContent=r.next;el('save').disabled=false
+ el('note').textContent=el('guard').value==='breached'?'Pause and investigate the guardrail':'Single review · '+r.next;el('save').disabled=false
  }catch(e){for(const k of ['status','delta','score'])el(k).textContent='—'
  el('note').textContent=e.message;el('save').disabled=true}
 }
 function load(p){
- assess(p);el('product').value=p.product;el('comparable').checked=p.comparable
+ assess(p)
+ el('action').replaceChildren(...historyEngine.actions[p.product].map(a=>new Option(a.replaceAll('_',' '),a)))
+ el('verified').checked=false;el('guard').value='unknown'
+ el('product').value=p.product;el('comparable').checked=p.comparable
  for(const k of Object.keys(labels))el(k).value=p[k]??''
  document.body.style.setProperty('--ink',{beauty:'#932050',rest:'#00645a',leg:'#344aa4'}[p.product]);draw()
 }
 function demo(){const product=el('product').value,[,,,,baseline,target,actual]=presets[product]
  load({version:1,product,scope:'B1',source:'E1',period:'2026-11',baseline,target,actual,comparable:true,relevance:90,evidence:90,freshness:80,fit:80,wins:0,trials:0})}
 el('product').onchange=demo
-document.oninput=draw
+document.oninput=e=>{
+ if(!['verified','guard','restore','file'].includes(e.target.id)){el('verified').checked=false;el('guard').value='unknown'}
+ draw()
+}
 el('save').onclick=()=>{const p=read();assess(p);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=p.product+'-'+p.scope+'-'+p.period+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 el('file').onchange=async e=>{const f=e.target.files[0];if(!f)return
  try{if(f.size>4096)throw Error();load(JSON.parse(await f.text()))}catch{el('note').textContent='Import rejected. Previous form retained.'}e.target.value=''}
+const memoryExports={assess,presets}
+const historyEngine=(()=>{
+const require=()=>memoryExports
+const module={exports:{}}
+'use strict'
+const {assess,presets}=require('./memory.cjs')
+const actions={
+ beauty:['rebooking','service_mix','schedule'],
+ rest:['off_peak','menu_mix','refund_control'],
+ leg:['references','allocation','exceptions']
+}
+function validate(entry){
+ if(!entry||Object.keys(entry).sort().join()!=='action,guardrail,review,verified'||typeof entry.verified!=='boolean'||!['clear','breached','unknown'].includes(entry.guardrail))throw Error('Invalid entry')
+ const p=entry.review
+ const result=assess(p)
+ if(!actions[p.product].includes(entry.action))throw Error('Invalid action')
+ if(entry.verified&&result.status==='Unverified')throw Error('Cannot verify missing evidence')
+ return result
+}
+function key(e){return [e.review.product,e.review.scope,e.action,e.review.period].join('/')}
+function normalized(e){
+ validate(e)
+ const review=Object.fromEntries(Object.entries(e.review).sort(([a],[b])=>a.localeCompare(b)))
+ return {action:e.action,guardrail:e.guardrail,verified:e.verified,review}
+}
+function merge(entries){
+ if(!Array.isArray(entries)||entries.length>501)throw Error('Invalid journal size')
+ const byKey=new Map()
+ for(const raw of entries){
+  const e=normalized(raw),k=key(e)
+  if(byKey.has(k)&&JSON.stringify(byKey.get(k))!==JSON.stringify(e))throw Error('Conflicting month. Remove the old entry explicitly before replacing it.')
+  byKey.set(k,e)
+ }
+ if(byKey.size>500)throw Error('Journal full')
+ const list=[...byKey.values()].sort((a,b)=>a.review.period.localeCompare(b.review.period))
+ if(list.some(e=>e.review.scope!==list[0].review.scope||e.review.product!==list[0].review.product))throw Error('Use one product and location per journal.')
+ return list
+}
+// Use only pre-intervention features. Target outcomes never enter the query vector.
+function vector(p){
+ const z=Math.max(1,Math.abs(p.baseline),Math.abs(p.target))
+ const scale=Math.log1p(Math.abs(p.baseline))/Math.log(1e9+1)
+ const v=[p.baseline/z,p.target/z,Math.abs(p.target-p.baseline)/z,scale,p.relevance/100,p.fit/100]
+ const norm=Math.hypot(...v)
+ return v.map(x=>x/norm)
+}
+function explain(entries,current){
+ validate(current)
+ const p=current.review
+ const list=merge([...entries,current])
+ const past=list.filter(e=>e.action===current.action&&e.review.period<p.period&&e.verified&&e.guardrail!=='unknown')
+ const trials=past.length
+ const wins=past.filter(e=>e.guardrail==='clear'&&validate(e).status==='Target reached').length
+ const v=vector(p)
+ const similar=past.map(e=>({month:e.review.period,source:e.review.source,guardrail:e.guardrail,
+ status:validate(e).status,similarity:Math.min(1,vector(e.review).reduce((s,x,i)=>s+x*v[i],0))}))
+ .sort((a,b)=>b.similarity-a.similarity||b.month.localeCompare(a.month)).slice(0,3)
+ const state=assess({...p,wins,trials})
+ const next=current.guardrail==='breached'?'Pause and investigate the guardrail':
+ !current.verified||current.guardrail==='unknown'?'Verify the source and guardrail':state.next
+ const graph=[[p.scope,current.action],[current.action,p.period],[p.period,p.source],[p.source,state.status]]
+ return {metric:presets[p.product][0],...state,next,wins,trials,similar:state.score===null?[]:similar,graph,
+  verified:current.verified,guardrail:current.guardrail}
+}
+module.exports={actions,validate,key,merge,vector,explain}
+
+return module.exports
+})()
+let entries=[]
+function showJournal(){
+ el('rows').replaceChildren()
+ for(const e of entries){
+  const row=document.createElement('p'),remove=document.createElement('button'),inspect=document.createElement('button')
+  inspect.textContent=historyEngine.key(e)+' · '+e.guardrail+' · '+(e.verified?'verified':'pending')
+  inspect.onclick=()=>{load(e.review);el('action').value=e.action;el('verified').checked=e.verified;el('guard').value=e.guardrail;compare(false)}
+  remove.textContent='Remove'
+  remove.onclick=()=>{if(confirm('Remove this entry from the open journal?')){entries=entries.filter(x=>x!==e);showJournal();draw()}}
+  row.append(inspect,' ',remove);el('rows').append(row)
+ }
+ el('export').disabled=!entries.length
+ el('count').textContent=entries.length+' / 500'
+}
+function compare(add){
+ try{
+ const e={action:el('action').value,guardrail:el('guard').value,verified:el('verified').checked,review:read()}
+ const r=historyEngine.explain(entries,e)
+ if(add){entries=historyEngine.merge([...entries,e]);showJournal()}
+ el('score').textContent=r.score??'—'
+ el('note').textContent=r.next
+ el('result').textContent='Journal priority · '+(r.score??'—')+' / 100 · Prior verified wins '+r.wins+' of '+r.trials+'\n'+[r.graph[0][0],...r.graph.map(x=>x[1])].join(' → ')+'\n'+r.similar.map(x=>x.month+' · '+x.source+' · '+x.status+' · '+x.guardrail+' · cosine '+x.similarity.toFixed(3)).join('\n')
+ }catch(e){el('result').textContent=e.message;el('score').textContent='—';el('note').textContent='Resolve journal conflict or check inputs.'}
+}
+el('compare').onclick=()=>compare(false)
+el('append').onclick=()=>compare(true)
+el('reset').onclick=()=>{if(confirm('Clear the open journal? Export first to keep a copy.')){entries=[];showJournal();draw()}}
+el('export').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(entries)],{type:'application/json'}))
+ link.download='planerix-'+entries[0].review.product+'-'+entries[0].review.scope+'.json'
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+el('restore').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+ if(f.size>512000)throw Error()
+ const restored=JSON.parse(await f.text())
+ if(!Array.isArray(restored)||!restored.length)throw Error()
+ const combined=historyEngine.merge([...entries,...restored])
+ if(entries.length&&!confirm('Confirm that both journals belong to the same company, location, KPI and definitions.'))return
+ entries=combined;showJournal();el('rows').lastElementChild.firstChild.click()
+ }catch{el('result').textContent='Import refused. Check product, location, fields and month conflicts.'}
+ e.target.value=''
+}
+showJournal()
+
 demo()
 </script></html>
