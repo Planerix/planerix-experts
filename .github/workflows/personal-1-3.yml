@@ -1,8 +1,9 @@
-name: Test and release Personal 1.3.0
+name: Verify Personal 1.3.0
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/personal-1-3.yml']
+    paths: ['connected/**', 'downloads/1.3.0/**']
 permissions:
   contents: read
 jobs:
@@ -59,27 +60,3 @@ jobs:
           PY
           google-chrome --headless --disable-gpu --disable-background-networking --dump-dom "file://$PWD/smoke.html" > rendered.html
           grep -q 'data-result="passed"' rendered.html
-  publish:
-    needs: test
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Publish Personal 1.3.0
-        working-directory: downloads/1.3.0
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sha256sum --strict -c SHA256SUMS
-          gh release create pro-personal-v1.3.0 --target "$GITHUB_SHA" --title "Planerix Pro Personal 1.3.0 · Outcome journals" --notes "Compare earlier verified months, trace a result to its source and check guardrails. Install one Personal ZIP. Open Planerix-Review.html offline to export or restore a journal. The examples ZIP includes synthetic cases. The separate [local MCP preview](https://github.com/Planerix/planerix-experts/tree/pro-personal-v1.3.0/connected) was tested with mock membership responses. Personal has no account connection, cloud storage or automatic training." Planerix-*.zip Planerix-Review.html SHA256SUMS
-          mkdir "$RUNNER_TEMP/public"
-          cp SHA256SUMS "$RUNNER_TEMP/expected"
-          cd "$RUNNER_TEMP/public"
-          for file in SHA256SUMS Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.3.0.zip Planerix-Review.html; do
-            curl -fsSL --retry 3 "https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.3.0/$file" -o "$file"
-          done
-          cmp SHA256SUMS ../expected
-          sha256sum --strict -c SHA256SUMS
