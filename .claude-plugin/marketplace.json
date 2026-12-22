@@ -1,0 +1,17 @@
+{
+  "name": "planerix",
+  "owner": {
+    "name": "AISOLUTIONS sp. z o.o.",
+    "email": "help@planerix.com"
+  },
+  "metadata": {
+    "description": "Planerix workflows for restaurant, salon and bookkeeping teams."
+  },
+  "plugins": [
+    {
+      "name": "planerix-experts",
+      "source": "./",
+      "description": "Reconcile bookings, sales, marketing spend and invoices for restaurants, salons and bookkeeping teams. Trace totals back to records and flag missing links."
+    }
+  ]
+}

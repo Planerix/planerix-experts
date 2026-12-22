@@ -1,0 +1,19 @@
+{
+  "name": "planerix-experts",
+  "version": "1.0.0",
+  "description": "Reconcile bookings, sales, marketing spend and invoices for restaurants, salons and bookkeeping teams. Trace totals back to records and flag missing links.",
+  "author": {
+    "name": "AISOLUTIONS sp. z o.o.",
+    "email": "help@planerix.com"
+  },
+  "homepage": "https://planerix.com",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "restaurant",
+    "salon",
+    "bookkeeping",
+    "attribution",
+    "reconciliation"
+  ],
+  "repository": "https://github.com/Planerix/planerix-experts"
+}
