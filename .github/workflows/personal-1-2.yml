@@ -25,3 +25,25 @@ jobs:
           done
           sha256sum --strict -c SHA256SUMS
           for archive in *.zip; do unzip -tq "$archive"; done
+      - name: Exercise all three offline review forms in Chrome
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('Planerix-Review.html').read_text()
+          checks = """
+          for (const [product, delta] of Object.entries({beauty:8,rest:-1,leg:-1050})) {
+            el('product').value = product
+            el('product').dispatchEvent(new Event('change'))
+            load(JSON.parse(JSON.stringify(read())))
+            if (el('delta').textContent !== String(delta) || el('score').textContent !== '80') throw Error(product)
+            el('actual').value = ''
+            draw()
+            if (el('status').textContent !== 'Unverified') throw Error(product)
+          }
+          document.body.dataset.result = 'passed'
+          """
+          Path('smoke.html').write_text(html.replace('</script>', checks+'</script>'))
+          PY
+          google-chrome --headless --disable-gpu --disable-background-networking --dump-dom "file://$PWD/smoke.html" > rendered.html
+          grep -q 'data-result="passed"' rendered.html
