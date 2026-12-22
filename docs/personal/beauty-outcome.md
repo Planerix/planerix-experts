@@ -31,6 +31,14 @@ For multiple months use the offline journal or a selected JSON array of records.
 
 For journal comparisons replace user-entered wins and trials in the scoring formula with counts from earlier verified months of the same product, location and action with known guardrail. Count a win only when the target was reached and guardrail clear. Pause for a breach and request evidence for unknowns. Keep later months out of every baseline. Show the evidence chain from location through action and month to report and observed outcome. The separate offline tool ranks up to three past cases using numeric cosine similarity. Only quote scores you actually computed. Never imply automatic storage, cloud access or model training.
 
+## Monthly CSV 1.4
+
+Use the selected redacted report. For the offline journal template require exactly this header and unquoted, comma-separated fields, decimal point, lowercase true/false and PLN. One KPI per action and month, 1–500 rows.
+
+product,scope,period,source,action,currency,baseline,target,actual,comparable,verified,guardrail,relevance,evidence,freshness,fit
+
+Use the product code beauty. Never infer a zero from an empty actual. Keep missing or noncomparable results unverified. Confirm the same organization, branch, units and period definitions before merging. Reject an inconsistent file as a whole and identify the row. For standard exports first derive the specified KPI from reconciled totals. Do not invent ratings or mark figures verified without evidence. Report distinct months per action, prior wins, guardrail breaches and a source-linked next step. To use the separate offline tool, download its product template and replace every synthetic value. The Personal plugin cannot save data on a server.
+
 
 ## Return a compact card
 

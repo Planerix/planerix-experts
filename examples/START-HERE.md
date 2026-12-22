@@ -1,4 +1,6 @@
-# Planerix Pro 1.3 · Five checks you can reproduce
+# Planerix Pro 1.4 · Five checks you can reproduce
+
+Open Planerix-Review.html for the 1.4 monthly CSV importer. Select your product and download its synthetic template. The five raw examples below serve separate calculations.
 
 These examples are synthetic. Download a Personal plugin separately. Where your ChatGPT account supports ZIP import, install just the plugin ZIP. Extract this example pack separately. Open Planerix-Pro-Interactive.html in a browser to explore 33 precomputed examples and change selected assumptions. The preview needs no network and does not read your documents.
 
