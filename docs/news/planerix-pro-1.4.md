@@ -45,4 +45,13 @@ We built three Personal plugins to help teams check decisions like this. With ve
 3. Open the **offline journal** locally. Select your product and get its **Monthly CSV** template. Use one location per file, preview the import, confirm the company, then export the journal to keep your history. The five exercises above use separate formats.
 4. Bring back a verified result next month. Did the measure improve? What happened to costs or capacity? Record any missing evidence before changing the plan.
 
+## Discuss a decision with the Planerix team
+
+- [What do you recalculate every month?](https://www.reddit.com/r/Planerix/comments/1yr6p1i/what_business_decision_do_you_find_yourself/) Bring a restaurant, salon or bookkeeping question to r/Planerix.
+- [Which hours count when you plan a shift?](https://www.reddit.com/r/PlanerixBeauty/comments/1yr6ma5/our_salon_earns_110_pln_per_booked_hour_why_does/) Compare the 88 and 110 PLN rates in r/PlanerixBeauty.
+- [Would you repeat a promotion that brought in more buyers but left less money?](https://www.reddit.com/r/PlanerixREST/comments/1yr6zz0/our_restaurant_promotion_brought_in_20_more/) Work through the numbers in r/PlanerixREST.
+- [Does a matching transfer close an invoice?](https://www.reddit.com/r/PlanerixLEG/comments/1yr6zzc/a_transfer_matches_the_open_balance_exactly_would/) Discuss what counts as evidence in r/PlanerixLEG.
+
+Use fictional figures only. Reddit discussions are public.
+
 Have a case that produces a surprising answer? [Share a fictional example with the team](https://github.com/Planerix/planerix-experts/issues/new/choose). Keep names, identifiers and original financial records out of public issues.

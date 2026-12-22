@@ -16,6 +16,8 @@ Would you repeat a restaurant promotion that brought in 20 more buyers but left 
 
 **Start with a public business link, a question or a redacted report.** Beauty Pro, REST Pro and LEG Pro help you decide what to fix first. Try the [1.4 example pack](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.4.0/Planerix-Pro-Examples-1.4.0.zip) with five CSV files and an offline interactive preview of 33 synthetic cases.
 
+**Community discussions** · [Planerix](https://www.reddit.com/r/Planerix/) · [Beauty](https://www.reddit.com/r/PlanerixBeauty/) · [REST](https://www.reddit.com/r/PlanerixREST/) · [LEG](https://www.reddit.com/r/PlanerixLEG/)
+
 ## Choose a plugin
 
 | ChatGPT Personal | What you can check | Download | MCP video |
