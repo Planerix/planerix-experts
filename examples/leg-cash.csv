@@ -1,0 +1,4 @@
+day_offset,currency,opening_balance_at_day_0,minimum_reserve_at_day_0,inflow,outflow
+0,PLN,1200.00,500.00,0.00,0.00
+2,PLN,,,0.00,900.00
+5,PLN,,,1200.00,0.00

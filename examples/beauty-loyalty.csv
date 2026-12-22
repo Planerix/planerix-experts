@@ -1,0 +1,2 @@
+cohort_id,currency,window_days,fully_observed_customers,returning_customers,repeat_visits,one_reward_redeemers,cost_per_redemption,program_fixed_cost,contribution_per_visit_before_rewards,incremental_repeat_visits
+C1,PLN,60,200,80,105,50,12.00,200.00,40.00,

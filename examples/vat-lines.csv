@@ -1,0 +1,4 @@
+line_id,currency,kind,tax_basis,amount,confirmed_rate_percent
+L1,PLN,sale,net,1000.00,23
+L2,PLN,sale,gross,540.00,8
+L3,PLN,credit,gross,123.00,23

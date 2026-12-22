@@ -1,0 +1,3 @@
+arm,currency,eligible_people,unique_payers,unit_contribution_before_media,extra_arm_spend,window_days,randomized_independent,complete_followup
+offer,PLN,500,100,65.00,700.00,30,true,true
+control,PLN,500,75,80.00,0.00,30,true,true

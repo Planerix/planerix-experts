@@ -10,19 +10,43 @@
 
 # Planerix Business Experts
 
-**A matching amount can be misleading.** A restaurant collects 150 PLN, refunds 30 and sees a deposit for 70. How much did it keep? Which payment reached the bank? Try the example below and check where the evidence runs out.
+**Start with a public business link, a question or a redacted report.** Beauty Pro, REST Pro and LEG Pro help you decide what to fix first. Try the [1.1 example pack](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.1.0/Planerix-Pro-Examples-1.1.0.zip) with five CSV files and an offline interactive preview of 33 synthetic cases.
 
 ## Choose a plugin
 
 | ChatGPT Personal | What you can check | Download | MCP video |
 | :--- | :--- | :--- | :--- |
-| **Beauty Pro** | Service margins, available slots, repeat visits | [Beauty ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.0.0/Planerix-Beauty-Pro-Personal.zip) | [Watch 1:29](https://beauty-mcp.planerix.com/review/f8528a049918fa3d782b.webm) |
-| **REST Pro** | Menu costs, reservations, split checks and refunds | [REST ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.0.0/Planerix-REST-Pro-Personal.zip) | [Watch 1:29](https://rest-mcp.planerix.com/review/eba052722de951db4bb3.webm) |
-| **LEG Pro** | Open invoices, receipts, supplier discrepancies | [LEG ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.0.0/Planerix-LEG-Pro-Personal.zip) | [Watch 1:29](https://leg-mcp.planerix.com/review/9994b2f773ca6c6f08fc.webm) |
+| **Beauty Pro** | Visit margins, loyalty rewards and unused capacity | [Beauty ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.1.0/Planerix-Beauty-Pro-Personal.zip) | [Watch 1:29](https://beauty-mcp.planerix.com/review/f8528a049918fa3d782b.webm) |
+| **REST Pro** | Menu costs, campaign lift, paid checks and refunds | [REST ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.1.0/Planerix-REST-Pro-Personal.zip) | [Watch 1:29](https://rest-mcp.planerix.com/review/eba052722de951db4bb3.webm) |
+| **LEG Pro** | Invoices, VAT by supplied rate and cash reserves | [LEG ZIP](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.1.0/Planerix-LEG-Pro-Personal.zip) | [Watch 1:29](https://leg-mcp.planerix.com/review/9994b2f773ca6c6f08fc.webm) |
 
 **Install in ChatGPT** — Download one ZIP and keep it compressed. In [Plugins](https://chatgpt.com/plugins), if your account supports ZIP import, choose **Add → Upload plugin archive**. Select the ZIP, add and connect it, then start a new chat. You can also read the instructions for [Beauty](docs/personal/beauty.md), [REST](docs/personal/rest.md) or [LEG](docs/personal/leg.md) before installing.
 
-The [Personal downloads](https://github.com/Planerix/planerix-experts/releases/tag/pro-personal-v1.0.0) use anonymous figures you provide in the conversation. They have no connection to Planerix, your bank or your booking system. The videos replay separate Model Context Protocol (MCP) tools with synthetic inputs. Each shows five calculations and three cases where the tool rejects incomplete or inconsistent inputs.
+The [Personal downloads](https://github.com/Planerix/planerix-experts/releases/tag/pro-personal-v1.1.0) use anonymized inputs in your chat. File analysis, web search and scheduling depend on the features your host makes available. They have no connection to Planerix, your bank or your booking system. The videos replay the original 1.0 Model Context Protocol (MCP) tools with synthetic inputs. Each shows five calculations and three cases where the tool rejects incomplete or inconsistent inputs.
+
+## New in 1.1
+
+**Company map.** Start your first message with a public business profile or a name and city. Ask which links lead to the official site, the relevant directory and the next step for a customer. Check claimed hours and offers against dated sources. The workflow asks for three to five comparable businesses before drawing a numeric comparison. It marks restricted pages as unknown and suggests two tests and a first draft. You stay in control of follow-ups.
+
+> Map my business from this public link. Check our listings, compare equivalent local offers and show me the first change you would make. Give me the source behind each finding and a two-week test.
+
+[Salon intake](docs/personal/beauty-map.md) · [Restaurant intake](docs/personal/rest-map.md) · [Business and bookkeeping intake](docs/personal/leg-map.md)
+
+**Bring a document.** Where supported, select a redacted spreadsheet or readable PDF and ask for the relevant sheet, page or row behind each figure. The workflow flags unreadable portions and missing evidence. If access is limited, paste the relevant rows. Keep confidential records and identifiers private. Confirm a reminder only if you want one. A proposed follow-up date does not schedule a task.
+
+**Test the numbers.** All three include monthly planning, break-even and VAT arithmetic using supplied rates. Beauty and REST also cover reward costs and marketing tests. LEG separates open amounts, collection scenarios and cash timing. Ask for a short answer first, then a formula, assumptions and a specific next action.
+
+| Try this fictional question | What to check |
+| --- | --- |
+| [Beauty · Are 105 repeat visits enough?](examples/beauty-loyalty.csv) | 800 PLN in rewards and program costs need 20 genuinely extra visits at 40 PLN contribution each. |
+| [REST · Is higher conversion profitable?](examples/rest-offer.csv) | Conversion moved from 15% to 20%. After extra spend, the offer left 200 PLN less than control. |
+| [LEG · Could cash fall below reserve?](examples/leg-cash.csv) | The business finishes with 1,500 PLN but misses the reserve by 200 PLN on day two. |
+| [VAT · Which basis applies?](examples/vat-lines.csv) | With the supplied fictional rates and a credit applied once, 1,400 PLN net plus 247 PLN VAT gives 1,647 PLN gross. |
+| [Plan · Can capacity cover the target?](examples/monthly-plan.csv) | Break-even needs 100 units. The target needs 130 and the team can handle only 120. |
+
+[Five walkthroughs](examples/START-HERE.md) · [Download the interactive examples](https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.1.0/Planerix-Pro-Examples-1.1.0.zip) · [Previous Personal ZIPs](https://github.com/Planerix/planerix-experts/releases/tag/pro-personal-v1.0.0)
+
+The separate offline preview uses precomputed examples and adjustable assumptions. The Personal plugins provide instructions for ChatGPT. They do not install the interactive MCP interface or connect to live business accounts.
 
 ## Try a case
 
