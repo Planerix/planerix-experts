@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Planerix · Outcome review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:4vw;color:#14243e;background:#f4f6fb;font:16px/1.5 system-ui}header{font-weight:750;letter-spacing:2px;color:var(--ink)}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;letter-spacing:-.04em}section,article{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;padding:22px;border-radius:20px;margin:18px 0;background:white}article{background:linear-gradient(115deg,#101d39,var(--ink));color:white}strong{display:block;font-size:23px}label,small{font-size:14px}input,select,button{padding:10px;font:inherit;width:100%;border:1px solid #c8d2e3;border-radius:9px;background:white;color:inherit}button{background:var(--ink);color:white;cursor:pointer;width:auto}button:disabled{opacity:.45}input[type=checkbox]{width:auto}#note{font-weight:650}summary{cursor:pointer}
+</style>
+<header>PLANERIX / PERSONAL 1.2</header><h1>Did the experiment work?</h1>
+<select id="product" aria-label="Choose a synthetic example"><option value="beauty">Beauty Pro · Synthetic example</option><option value="rest">REST Pro · Synthetic example</option><option value="leg">LEG Pro · Synthetic example</option></select>
+<p id="title"></p><article aria-live="polite"><div>Observed result<strong id="status"></strong></div><div>Change vs baseline<strong id="delta"></strong></div><div>Review priority / 100<strong id="score"></strong></div></article>
+<p id="note" role="status"></p>
+<section id="values"></section>
+<label><input id="comparable" type="checkbox"> I checked the source, location, currency, definitions and comparable periods.</label>
+<details><summary>Evidence and previous comparable tests</summary><section id="ratings"></section>
+Ratings range from 0 to 100. Priority uses 30% relevance, 25% evidence, 20% past target attainment, 15% freshness and 10% fit. Prior attainment uses (wins + 1) / (trials + 2). Exclude this review. A score ranks review candidates within a scope. It cannot establish causation or predict profit.</details>
+<p><button id="save">Export review JSON</button></p><label>Restore one review from your device<input type="file" id="file" accept=".json"></label>
+<p><small>Offline · No automatic storage. Switching examples resets the form. Use anonymous codes only. The JSON contains business figures. Keep it private. LEG tracks reconciliation work only.</small></p>
+<script>
+'use strict'
+const presets = {
+ beauty:['Contribution per staffed hour','Test rebooking at checkout','Check service mix and paid hours','PLN/h',80,90,88],
+ rest:['Contribution per eligible guest','Test an off-peak offer','Audit refunds and offer costs','PLN/guest',12,14,11],
+ leg:['Unmatched settlement balance','Match payment references','Review missing settlement links','PLN',1400,500,350]
+}
+function assess(p) {
+ const fields='version product scope period source baseline target actual comparable relevance evidence freshness fit wins trials'.split(' ')
+ if(!p || typeof p!=='object'||Object.keys(p).length!==fields.length||!fields.every(k=>Object.hasOwn(p,k))||
+ p.version!==1||typeof p.product!=='string'||!Object.hasOwn(presets,p.product)||
+ ![p.scope,p.source].every(v=>typeof v==='string'&&/^[A-Z][0-9]{1,6}$/.test(v))||
+ typeof p.period!=='string'||!/^20\d\d-(0[1-9]|1[0-2])$/.test(p.period)||typeof p.comparable!=='boolean') throw Error('Check format, scope, source and month.')
+ const valid=n=>Number.isFinite(n)&&Math.abs(n)<=1e9&&Math.abs(n*100-Math.round(n*100))<0.00002
+ if(![p.baseline,p.target,...(p.actual===null?[]:[p.actual])].every(valid)||
+ (p.product==='leg'&&[p.baseline,p.target,p.actual].some(v=>v<0)))throw Error('Use amounts with at most two decimals. A missing result must be null.')
+ const sign=p.product==='leg'?-1:1
+ if(sign*(p.target-p.baseline)<=0)throw Error('Set an improvement target relative to the baseline.')
+ if(![p.wins,p.trials].every(Number.isSafeInteger)||p.wins<0||p.wins>p.trials||p.trials>1000000||
+ ![p.relevance,p.evidence,p.freshness,p.fit].every(n=>Number.isInteger(n)&&n>=0&&n<=100))throw Error('Check evidence ratings and prior counts.')
+ const known=p.actual!==null&&p.comparable&&p.evidence>0
+ const met=known&&sign*(p.actual-p.target)>=0
+ const history=(p.wins+1)/(p.trials+2)
+ const score=p.evidence===0||!p.comparable?null:Math.round((30*p.relevance+25*p.evidence+2000*history+15*p.freshness+10*p.fit)/100)
+ return {score,status:!known?'Unverified':met?'Target reached':'Below target',delta:known?(Math.round(p.actual*100)-Math.round(p.baseline*100))/100:null,
+ next:known&&!met?presets[p.product][2]:known?'Validate on a new period before expanding':'Reconcile inputs before deciding'}
+}
+if(typeof module!=='undefined')module.exports={assess,presets}
+
+const el=id=>document.getElementById(id)
+const labels={scope:'Location code',source:'Report code',period:'Review month',baseline:'Previous comparable value',target:'Target',actual:'Actual · blank if unknown',relevance:'Relevance',evidence:'Evidence quality',freshness:'Freshness',fit:'Business fit',wins:'Prior targets reached',trials:'Prior completed tests'}
+for(const [k,v] of Object.entries(labels)){
+ const l=document.createElement('label'),i=document.createElement('input')
+ i.id=k;i.type=k==='period'?'month':['scope','source'].includes(k)?'text':'number';i.step='any'
+ l.append(v,i);el(['scope','source','period','baseline','target','actual'].includes(k)?'values':'ratings').append(l)
+}
+function read(){
+ const p={version:1,product:el('product').value,comparable:el('comparable').checked}
+ for(const k of Object.keys(labels)){
+ const i=el(k);p[k]=i.type!=='number'?i.value:i.value===''&&!i.validity.badInput?null:i.valueAsNumber
+ }return p
+}
+function draw(){
+ try{const p=read(),r=assess(p),a=presets[p.product]
+ el('title').textContent=a[1]+' · '+a[0]+' ('+a[3]+')'
+ for(const k of ['status','delta','score'])el(k).textContent=r[k]??'—'
+ el('note').textContent=r.next;el('save').disabled=false
+ }catch(e){for(const k of ['status','delta','score'])el(k).textContent='—'
+ el('note').textContent=e.message;el('save').disabled=true}
+}
+function load(p){
+ assess(p);el('product').value=p.product;el('comparable').checked=p.comparable
+ for(const k of Object.keys(labels))el(k).value=p[k]??''
+ document.body.style.setProperty('--ink',{beauty:'#932050',rest:'#00645a',leg:'#344aa4'}[p.product]);draw()
+}
+function demo(){const product=el('product').value,[,,,,baseline,target,actual]=presets[product]
+ load({version:1,product,scope:'B1',source:'E1',period:'2026-11',baseline,target,actual,comparable:true,relevance:90,evidence:90,freshness:80,fit:80,wins:0,trials:0})}
+el('product').onchange=demo
+document.oninput=draw
+el('save').onclick=()=>{const p=read();assess(p);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=p.product+'-'+p.scope+'-'+p.period+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('file').onchange=async e=>{const f=e.target.files[0];if(!f)return
+ try{if(f.size>4096)throw Error();load(JSON.parse(await f.text()))}catch{el('note').textContent='Import rejected. Previous form retained.'}e.target.value=''}
+demo()
+</script></html>
