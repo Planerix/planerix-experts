@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/personal-1-4.yml']
+    paths: ['connected/**', 'downloads/1.4.0/**']
 permissions:
   contents: read
 jobs:
@@ -75,28 +75,3 @@ jobs:
           PY
           google-chrome --headless --disable-gpu --disable-background-networking --dump-dom "file://$PWD/smoke.html" > rendered.html
           grep -q 'data-result="passed"' rendered.html
-  publish:
-    needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Publish and verify the release anonymously
-        working-directory: downloads/1.4.0
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sha256sum --strict -c SHA256SUMS
-          gh release create pro-personal-v1.4.0 --target "$GITHUB_SHA" --title "Planerix Pro Personal 1.4.0 · Monthly CSV reviews" --notes "Open Planerix-Review.html offline. Select a product and download its monthly CSV template. Preview the location, period and guardrails before merging. Install a Personal ZIP separately for guided analysis. The optional [developer preview](https://github.com/Planerix/planerix-experts/tree/pro-personal-v1.4.0/connected) supports local Qdrant. Membership tests use mock accounts. No hosted account connection or automatic training is included." Planerix-*.zip Planerix-Review.html SHA256SUMS
-          mkdir "$RUNNER_TEMP/public"
-          cp SHA256SUMS "$RUNNER_TEMP/expected"
-          cd "$RUNNER_TEMP/public"
-          for file in SHA256SUMS Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.4.0.zip Planerix-Review.html; do
-            curl -fsSL --retry 3 "https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.4.0/$file" -o "$file"
-          done
-          cmp SHA256SUMS ../expected
-          sha256sum --strict -c SHA256SUMS
