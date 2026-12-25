@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/personal-1-5.yml']
+    paths: ['personal/1.5.0/**', 'examples/Planerix-Offer-Lab.html', 'downloads/1.5.0/**', '.github/workflows/personal-1-5.yml']
 permissions:
   contents: read
 jobs:
@@ -34,38 +34,3 @@ jobs:
             google-chrome --headless --disable-gpu --disable-background-networking --enable-logging=stderr --window-size="$width,940" --dump-dom "file://$PWD/smoke.html" > rendered.html
             grep -q 'data-result="passed"' rendered.html
           done
-  publish:
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Planerix/planerix-experts'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Reproduce the verified release
-        run: |
-          set -eu
-          cp downloads/1.5.0/SHA256SUMS "$RUNNER_TEMP/expected"
-          python3 personal/1.5.0/build.py
-          cmp "$RUNNER_TEMP/expected" downloads/1.5.0/SHA256SUMS
-          cd downloads/1.5.0
-          sha256sum --strict -c SHA256SUMS
-      - name: Publish only Personal 1.5.0
-        working-directory: downloads/1.5.0
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          gh release create pro-personal-v1.5.0 --target "$GITHUB_SHA" --latest --title "Planerix Pro Personal 1.5.0 · Quotes, team budgets and cash planning" --notes-file ../../docs/news/planerix-pro-1.5.md Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.5.0.zip Planerix-Offer-Lab.html Planerix-Review.html SHA256SUMS
-      - name: Compare all public downloads with the verified build
-        run: |
-          set -eu
-          mkdir "$RUNNER_TEMP/public"
-          cd "$RUNNER_TEMP/public"
-          for name in SHA256SUMS Planerix-Beauty-Pro-Personal.zip Planerix-REST-Pro-Personal.zip Planerix-LEG-Pro-Personal.zip Planerix-Pro-Examples-1.5.0.zip Planerix-Offer-Lab.html Planerix-Review.html; do
-            curl -fsSL --retry 4 --retry-all-errors "https://github.com/Planerix/planerix-experts/releases/download/pro-personal-v1.5.0/$name" -o "$name"
-          done
-          cmp SHA256SUMS "$RUNNER_TEMP/expected"
-          sha256sum --strict -c SHA256SUMS
