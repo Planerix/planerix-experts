@@ -1,0 +1,3 @@
+scope,currency,shifts,people,hours_each,all_in_hourly,team_bonus_per_shift,commission_pct,eligible_sales_per_shift,net_sales_per_shift,budget_pct
+REST1,PLN,12,3,8,40,0,0,5400,5400,25
+BEAUTY1,PLN,10,2,6,40,0,15,2000,2000,35

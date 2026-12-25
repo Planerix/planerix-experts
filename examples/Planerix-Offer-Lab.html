@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Planerix · Can we offer a discount?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112345;--muted:#52647f;--blue:#174bd3;--green:#00694f;--red:#aa3741;--line:#dce4ef;--sheet:#f4f7fc;--sun:#ffede7}
+body{margin:0;color:var(--ink);background:var(--sheet);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 13px;font-weight:600;transition:background .15s}
+button:hover,select:hover{background:#e2ebff;color:var(--blue)}:focus-visible{outline:3px solid #3374ff;outline-offset:3px}
+nav,.navbox,main,footer{margin:auto}nav{background:white;border-bottom:1px solid var(--line)}.navbox,main,footer{width:min(1160px,92%)}
+.row,.navbox,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.navbox{min-height:75px}.brand,.btns,.seg,.legend{display:flex;align-items:center;gap:9px}.brand{font-size:23px;font-weight:660;letter-spacing:-.8px}.brand img{width:37px}.seg{padding:4px;background:#edf2f9;border-radius:13px;font-size:14px;gap:2px}.seg button{padding:7px 21px;color:#425676}.seg button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 2px 6px #1938721c}
+.btns{font-size:13px}.btns select,.secondary{border-color:var(--line);background:#fff}.btns select{padding:8px 6px}
+header{margin:34px 0 23px}.cap{font-size:11px;letter-spacing:1.55px;font-weight:700;color:var(--blue);text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,3.8vw,52px);font-weight:620;letter-spacing:-.047em;line-height:1.09;margin:9px 0 11px}h2{font-size:19px;letter-spacing:-.45px;font-weight:650}p{color:var(--muted)}header p{font-size:16px}
+.grid{display:grid;grid-template-columns: minmax(0,1.66fr) minmax(330px,1fr);align-items:start;gap:20px}
+.sheet{background:white;border-radius:21px;border:1px solid var(--line);box-shadow:0 8px 23px #22376705;overflow:hidden}
+.hero{background:#102552;color:#fff;padding:22px 27px;position:relative;overflow:hidden}.hero .cap{color:#bdcffb;letter-spacing:1.1px}.hero p{color:#e1eaff;max-width:530px;font-size:14px}.hero strong{display:block;font-size:clamp(36px,4vw,50px);font-weight:560;letter-spacing:-.045em;line-height:1.16;margin:5px 0 6px;color:#88f5cf}
+.hero.less strong{color:#ffafa1}.hero.same strong{color:#fff}.hero small{font-size:21px;letter-spacing:-.01em;font-weight:500;opacity:.97}
+.pad{padding:21px 26px}.tight{padding:16px 26px}.part{border-top:1px solid var(--line)}
+.bar{margin-top:19px}.bar .row{margin-bottom:8px;align-items:baseline}.bar b{font-size:16px;font-weight:620;white-space:nowrap}.bar .name{font-size:14px;line-height:1.25;font-weight:530;min-width:0}.bar .delta{margin-left:6px;display:inline-block;font-size:12px;font-weight:600;color:var(--muted)}.delta.up{color:var(--green)}.delta.dn{color:var(--red)}
+.blocks{display:flex;gap:4px;height:22px}.tile{flex:1;background:#f0f3f9;border:1px dashed #cbd6e6;border-radius:5px}.base{background:#3e63e4;border:1px solid #3e63e4}.promo{background:#00a983;border:1px solid #00a983}.lost{background:#ffad84;border:1px solid #ffad84}
+.legend{color:var(--muted);gap:8px 17px;flex-wrap:wrap;font-size:12px;margin:17px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.key{width:10px;height:10px;border-radius:3px}.scale{height:15px;background:#edf2f9;border-radius:5px;overflow:hidden}.filled{height:100%;border-radius:5px;transition:width .18s ease}
+.insight{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}.insight b{display:block;color:var(--ink);margin-bottom:4px}.cgroup{margin:16px 0}.cgroup label{font-size:14px;font-weight:520}.cgroup output{color:var(--blue);font-size:16px;font-weight:650;white-space:nowrap}.cgroup .row{align-items:baseline;line-height:1.25}
+input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--blue);height:18px}
+.shortcuts{display:flex;flex-wrap:wrap;gap:8px}.shortcuts button{font-size:13px;color:var(--blue);background:#eff4ff;padding:8px 12px}.shortcuts button:hover{background:#dce8ff}
+.reset{color:var(--blue);font-size:13px;padding:6px 9px}details{font-size:14px}summary{cursor:pointer;font-weight:600;position:relative;list-style:none;padding-right:24px}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:2px;color:var(--blue);font-size:19px;top:-5px}details[open] summary:after{content:'−'}details p{margin:10px 0 2px;font-size:13px}#formula p{font-size:14px}#formula b{color:var(--ink);font-weight:600}
+.sheet+.sheet{margin-top:14px}.small{font-size:13px;line-height:1.45}.help{margin-top:11px}footer{padding:19px 0 28px;color:var(--muted);font-size:12px;flex-wrap:wrap}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:890px){.grid{grid-template-columns:1fr 315px;gap:12px}.pad,.tight,.hero{padding:18px}.blocks{gap:2px}.bar .name{font-size:13px}.bar b{font-size:14px}.navbox,main,footer{width:95%}}
+@media(max-width:735px){.navbox,main,footer{width:92%}.navbox{flex-wrap:wrap;gap:10px;padding:12px 0}.grid{grid-template-columns:1fr}.seg{order:3;flex:0 0 100%;justify-content:stretch}.seg button{flex:1;padding-inline:8px}.brand{font-size:20px}.brand img{width:32px}.btns{gap:5px}.secondary{padding:7px 9px}header{margin:23px 0 17px}header p{font-size:14px}.hero{padding:19px}.hero strong{font-size:40px}.legend{gap:6px 12px}.tile{border-radius:3px}.sheet{border-radius:17px}.bar .delta{display:block;margin-left:0;margin-top:3px}.bar{margin-top:14px}.cap{font-size:10px}.bar .row{gap:6px;align-items:flex-start}.bar b{font-size:15px}.sheet+.sheet{margin-top:12px}.help{font-size:13px}h2{font-size:17px}input[type=range]{height:24px}.blocks{height:17px}}
+@media print{body{background:white;color:#111;font-size:12px}.grid{grid-template-columns:1.45fr 1fr}.btns,.reset,.shortcuts,input,.seg button[aria-pressed=false],footer a{display:none}.navbox,main,footer{width:100%}.sheet{box-shadow:none}.hero,.hero strong,.hero .cap,.hero p,.hero.less strong,.hero.same strong{background:#fff;color:#152653}.hero,.tight,.pad{padding:11px}.sheet,details{break-inside:avoid}header{margin:15px 0}h1{font-size:31px}.hero strong{font-size:30px}.blocks,.scale,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}.cgroup{margin:10px 0}.bar{margin-top:11px}}
+.seg button{padding-inline:15px}.key.tile{flex:none}.hero p{line-height:1.55}.shortcuts button:disabled{cursor:default}@media(max-width:890px){.seg button{padding-inline:8px}}@media(max-width:475px){.seg button{font-size:12px;padding:8px 3px}.seg button#rest,.seg button#team{flex:1.25}}@media print{.seg{background:white}}</style></head>
+<body>
+<nav><div class="navbox">
+<div class="brand"><img src="data:image/png;base64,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" alt="">Planerix</div>
+<div class="seg"><button id="quote">Estimate</button><button id="team">Team</button><button id="beauty">Beauty</button><button id="rest">REST</button></div>
+<div class="btns"><button id="print" class="secondary">Print</button><select id="lang" aria-label="Language"><option value="en">EN</option><option value="pl">PL</option><option value="ru" selected>RU</option></select></div>
+</div></nav>
+<main>
+<header><div class="cap" id="cap"></div><h1 id="title"></h1><p id="subtitle"></p></header>
+<div class="grid">
+<section>
+<div class="sheet">
+<div class="hero" id="hero" aria-live="polite" aria-atomic="true"><div class="cap" id="metric"></div><strong id="delta"></strong><p id="explain"></p></div>
+<div class="pad"><h2 id="compare"></h2><div id="rows"></div><div class="legend" id="legend"></div>
+<div class="insight"><b id="q"></b><p id="why"></p></div></div>
+</div>
+<details class="sheet tight" id="math"><summary id="mathTitle"></summary><div id="formula"></div></details>
+</section>
+<section class="sheet">
+<div class="pad"><div class="row"><h2 id="model"></h2><button class="reset" id="reset"></button></div><div id="primary"></div><div class="shortcuts" id="presets"></div></div>
+<details class="part tight" id="params" open><summary id="paramTitle"></summary><div id="secondary"></div><p class="small help" id="note"></p></details>
+</section></div></main>
+<footer><span id="foot"></span><a id="link" href="https://github.com/Planerix/planerix-experts" target="_blank" rel="noopener noreferrer">Planerix Business Experts ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const loc={en:'en-GB',pl:'pl-PL',ru:'ru-RU'};
+let lang=({ru:'ru',pl:'pl'})[navigator.language.slice(0,2)]||'en',mode='quote';
+function t(en,pl,ru){return lang==='en'?en:lang==='pl'?pl:ru}
+const b0={off:15,n:2,w:0,p:200,c:60,f:0,a:8,o:4},r0={pay:100,ad:700,u:65,buy:75,v:80};
+let b={...b0},r={...r0};
+function beautyCalc(x){
+const list=x.p*100,full=list-x.c*100,rebate=x.p*x.off,unit=full-rebate,fee=x.f*100;
+const base=(x.a+x.w)*full,limited=x.a*full+x.n*unit-fee,all=(x.a+x.n)*unit-fee;
+const threshold=unit>0?Math.ceil((x.w*full+fee)/unit):null;
+const blanket=unit>0?Math.ceil((x.w*full+x.a*rebate+fee)/unit):null;
+return {list,full,rebate,unit,fee,base,limited,all,threshold,blanket,delta:limited-base};
+}
+function restCalc(x){
+const base=x.buy*x.v*100,net=(x.pay*x.u-x.ad)*100,delta=net-base;
+return {base,net,delta,needed:Math.ceil((x.buy*x.v+x.ad)/x.u),gap:(x.pay-x.buy)/5};
+}
+const fmt=x=>x.toLocaleString(loc[lang],{maximumFractionDigits:2});
+const money=v=>fmt(v/100)+' PLN';
+const signed=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v)/100);
+const change=v=>signed(v)+' PLN';
+const pc=x=>fmt(x)+'%';
+const put=(id,v)=>$(id).textContent=v;
+const color=x=>x>0?'up':x<0?'dn':'';
+const txt=(tag,name,value)=>{const a=document.createElement(tag);a.className=name;a.textContent=value;return a};
+const para=(bold,value)=>{let p=txt('p','','');if(bold)p.append(txt('b','',bold+' '));p.append(document.createTextNode(value));$('formula').append(p)};
+function row(title,value,delta,sets,scale){
+let line=txt('div','bar',''),top=txt('div','row',''),name=txt('span','name',title);
+if(delta!==null) name.append(txt('span','delta '+color(delta),change(delta)));
+top.append(name,txt('b','',money(value)));line.append(top);
+let bar=txt('div',scale?'scale':'blocks','');bar.setAttribute('aria-hidden','true');
+if(scale){let fill=txt('div','filled '+sets[0][1],'');fill.style.width=sets[0][0]/scale*100+'%';bar.append(fill)}
+else for(const [count,kind] of sets) for(let j=0;j<count;j++)bar.append(txt('span','tile '+kind,''));
+line.append(bar);$('rows').append(line)
+}
+function key(c,label){let item=txt('span','',label);item.prepend(txt('i','key '+c,''));$('legend').append(item)}
+function result(delta){$('hero').className='hero '+(delta<0?'less':delta===0?'same':'');put('delta',signed(delta)+' ');$('delta').append(txt('small','','PLN'))}
+function group(x,k,label,min,max,step,suffix,area='primary'){
+let wrap=txt('div','cgroup',''),head=txt('div','row',''),l=txt('label','',label),v=txt('output','',''),i=document.createElement('input');
+l.htmlFor=k;i.type='range';i.id=k;i.min=min;i.max=max;i.step=step;i.value=x[k];v.id='show-'+k;v.setAttribute('for',k);
+const sync=()=>{v.value=fmt(x[k])+suffix;i.setAttribute('aria-valuetext',v.value)};
+sync();i.addEventListener('input',()=>{x[k]=Number(i.value);sync();
+if(k==='o'){for(let id of ['n','w']){$(id).max=b.o;b[id]=Math.min(b[id],b.o);$(id).value=b[id];$('show-'+id).value=fmt(b[id]);$(id).setAttribute('aria-valuetext',fmt(b[id]))}}
+paint()});head.append(l,v);wrap.append(head,i);$(area).append(wrap)
+}
+function preset(title,fn){const btn=txt('button','',title);btn.onclick=()=>{const was=mode;fn();setup();if(was!==mode){$(mode).focus();window.scrollTo(0,0);return}$('presets').children[[...$('presets').children].findIndex(x=>x.textContent===title)]?.focus({preventScroll:true})};$('presets').append(btn)}
+function empty(ids){ids.forEach(x=>$(x).replaceChildren())}
+const q0={late:false,people:40,rate:150,disc:10,dp:30,goal:25,mat:58,other:800,free:500,staff:3,hours:8,wage:40,bonus:0,comm:0,events:12,limit:25};
+let quote={...q0};
+function eventCalc(x){
+const list=x.people*x.rate*100,bill=x.people*x.rate*(100-x.disc);
+const food=x.people*x.mat*100,hourly=x.staff*x.hours*x.wage*100;
+const fixed=hourly+x.bonus*100+food+x.other*100;
+const pct=(amount,k)=>Math.floor((amount*k+50)/100);
+const com=pct(bill,x.comm),team=hourly+x.bonus*100+com,cost=fixed+com,ret=bill-cost;
+const acceptable=sales=>100*(sales-fixed-pct(sales,x.comm))>=sales*x.goal;
+const maxDisc=Array.from({length:100},(_,k)=>99-k).find(k=>acceptable(x.people*x.rate*(100-k)))??-1;
+
+const before=food+(x.late?team+x.other*100:0);
+const advance=pct(bill,x.dp),required=Math.max(0,before-x.free*100),after=advance+x.free*100-before;
+const minDeposit=n=>Array.from({length:101},(_,k)=>k).find(k=>pct(n,k)>=required)??101;
+const candidate=maxDisc<0?null:Math.min(x.disc,maxDisc);
+const newBill=candidate===null?null:x.people*x.rate*(100-candidate);
+const proposedNeed=x.late?fixed+pct(newBill,x.comm):food;
+const proposal=candidate===null?null:Math.max(x.dp,Array.from({length:101},(_,k)=>k).find(k=>pct(newBill,k)+x.free*100>=proposedNeed)??101);
+const ok=acceptable(bill)&&after>=0;
+return {before,list,bill,food,hourly,fixed,com,team,cost,ret,pctMargin:ret/bill*100,meets:acceptable(bill),maxDisc,advance,required,after,minDP:minDeposit(bill),candidate,proposal,ok,total:team*x.events,cap:pct(bill,x.limit)*x.events,pctTeam:team/bill*100};
+}
+function eventSetup(){
+let q=quote,isTeam=mode==='team';
+put('cap',t('Event planning','Planowanie wydarzeń','Планирование банкетов')+'  /  REST + LEG');
+put('compare',isTeam?t('Team budget per month','Koszty zespołu w miesiącu','Расходы на команду за месяц'):t('Where the money goes','Koszty zlecenia','Из чего состоит смета'));
+put('metric',isTeam?t('Monthly cost of the team','Miesięczny koszt zespołu','Расходы на команду за месяц'):t('Order margin after listed costs','Marża po podanych kosztach','Остаток после затрат по смете'));
+put('paramTitle',isTeam?t('Extras and targets','Dodatki i cele','Доплаты и лимиты'):t('Order details','Szczegóły zlecenia','Параметры заказа'));
+const g=(k,label,min,max,step,suffix,area='primary')=>group(q,k,label,min,max,step,suffix,area);
+if(isTeam){
+g('staff',t('People per shift','Osób na zmianie','Человек на смене'),1,12,1,'');
+g('hours',t('Paid hours per person','Płatne godziny na osobę','Оплачиваемых часов на человека'),1,16,1,'');
+g('wage',t('Full hourly cost per person','Pełny koszt osoby za godzinę','Полная стоимость часа на человека'),10,200,1,' PLN');
+g('events',t('Identical shifts per month','Identyczne zmiany w miesiącu','Таких смен за месяц'),1,31,1,'');
+preset(t('Open the estimate','Pokaż kosztorys','Открыть смету'),()=>{mode='quote'});
+g('bonus',t('Team bonus per shift','Premia zespołu na zmianę','Бонус команде за смену'),0,1500,10,' PLN','secondary');
+g('comm',t('Team share of discounted sales','Prowizja od sprzedaży po rabacie','Комиссия от суммы после скидки'),0,30,1,'%','secondary');
+g('limit',t('Labor budget as % of sales','Limit kosztu pracy w sprzedaży','Лимит расходов на команду от выручки'),5,60,1,'%','secondary');
+put('note',t('One shift per event. Use employer costs for all inputs. Base rate excludes the bonus and commission entered here. Shift costs carry into the estimate. No take-home pay or tax calculation.','Jedna zmiana na wydarzenie. Stawki to pełne koszty pracodawcy. Premię i prowizję podaj osobno. Koszt zmiany trafia do kosztorysu. Bez wyliczania płacy netto i podatków.','Одна смена на заказ. Все ставки включают расходы работодателя. Премию и комиссию укажите отдельно. Команда входит в смету один раз. Сумму на руки и налоги не рассчитываем.'));
+}else{
+g('disc',t('Client discount','Rabat dla klienta','Скидка клиенту'),0,50,1,'%');
+g('dp',t('Advance before purchasing','Zaliczka przed zakupami','Аванс до закупки'),0,100,1,'%');
+g('goal',t('Target margin on sales','Docelowa marża na sprzedaży','Целевая маржа от выручки'),0,55,1,'%');
+preset(t('Adjust offer','Dopasuj ofertę','Подобрать условия'),()=>{const calc=eventCalc(q);if(calc.candidate!==null&&calc.proposal<=100){q.disc=calc.candidate;q.dp=calc.proposal}});
+preset(q.late?t('Balance paid on time','Płatność na czas','Оплата вовремя'):t('What if they pay late?','A jeśli zapłacą później?','Если клиент задержит оплату?'),()=>{quote.late=!quote.late});
+preset(t('Edit team costs','Koszty zespołu','Настроить ФОТ'),()=>{mode='team'});
+g('people',t('Guests','Goście','Гостей'),5,150,1,'','secondary');
+g('rate',t('List price per guest','Cena za osobę','Цена на гостя'),50,450,1,' PLN','secondary');
+g('mat',t('Food per guest','Produkty na osobę','Продукты на гостя'),5,200,1,' PLN','secondary');
+g('other',t('Other costs per event','Inne koszty wydarzenia','Прочие расходы на заказ'),0,3500,10,' PLN','secondary');
+g('free',t('Cash above reserve','Środki ponad rezerwę','Доступно сверх резерва'),0,5000,10,' PLN','secondary');
+put('note',q.late?t('Late payment. The food, team and other costs are paid after the advance but before the final customer payment. Taxes and other cash movements excluded.','Płatność opóźniona. Produkty, zespół i inne koszty opłacasz po zaliczce, przed dopłatą klienta. Bez podatków i innych przepływów.','Оплата задержана. Из аванса и свободных денег нужно покрыть продукты, команду и прочие расходы до окончательного расчёта. Налоги и другие движения не включены.'):t('The advance arrives before the food purchase. The remaining payment arrives before wages and other costs. No other movements or taxes. Reset restores both the event and team.','Zaliczka wpływa przed zakupem produktów. Reszta przed wypłatami i innymi kosztami. Bez innych przepływów i podatków. Reset przywraca oba widoki.','Аванс поступает до закупки. Остаток — до оплаты труда и прочих расходов. Налоги и другие движения не включены. Сброс восстанавливает смету и команду.'));
+}
+}
+function eventPaint(){
+let x=quote,a=eventCalc(x),isTeam=mode==='team';
+const margin=pc(a.pctMargin),w=t('Team','Zespół','Команда'),f=t('Ingredients','Produkty','Продукты'),m=t('Other costs','Inne koszty','Прочие расходы');
+const dash=(name,amt,kind,scale)=>row(name,amt,null,[[Math.max(0,amt),kind]],Math.max(1,scale));
+const quoteLabel=t('After discount','Po rabacie','После скидки');
+const wageLabel=t('Hours','Godziny','Часы'),commission=t('Commission','Prowizja','Комиссия'),bonus=t('Bonus','Premia','Премия');
+if(isTeam){
+put('title',t('Can we afford this team?','Czy stać nas na ten zespół?','Укладываемся в бюджет на команду?'));
+put('subtitle',t('One shift costs ','Koszt zmiany to ','Стоимость одной смены — ')+money(a.team)+' · '+t('Shifts per month','Zmiany w miesiącu','Смен в месяц')+' × '+x.events+'. '+t('Revenue per shift comes from the estimate.','Sprzedaż na zmianę pochodzi z kosztorysu.','Выручка за смену берётся из сметы.'));
+result(a.total);$('hero').className='hero '+(a.total>a.cap?'less':'');$('delta').firstChild.nodeValue=fmt(a.total/100)+' ';
+put('explain',t('Labor is ','Koszt pracy to ','Доля затрат на персонал — ')+pc(a.pctTeam)+t(' of sales. Budget left: ',' sprzedaży. Pozostały budżet: ','. Остаток бюджета — ')+change(a.cap-a.total)+'.');
+const scale=Math.max(a.total,a.cap);
+dash(wageLabel+' · '+x.events*x.staff*x.hours+' × '+x.wage+' PLN',a.hourly*x.events,'base',scale);
+dash(bonus+' · '+x.events+' × '+x.bonus+' PLN',x.bonus*100*x.events,'promo',scale);
+dash(commission+' · '+pc(x.comm),a.com*x.events,'lost',scale);
+put('q',t('Monthly labor limit','Miesięczny limit kosztów pracy','Лимит расходов на команду')+' · '+money(a.cap));
+put('why',pc(x.limit)+' × '+money(a.bill*x.events)+'. '+t('An extra paid hour for every team member on each shift adds ','Dodatkowa godzina dla całego zespołu na każdej zmianie zwiększa miesięczny koszt o ','Дополнительный час для каждого сотрудника на каждой смене обойдётся в ')+money(x.events*x.wage*x.staff*100)+'.');
+}else{
+put('title',t('Can we offer '+pc(x.disc)+' off?','Czy możemy dać '+pc(x.disc)+' rabatu?','Можно дать скидку '+pc(x.disc)+'?'));
+put('subtitle',t('Event for ','Przyjęcie na ','Банкет на ')+x.people+t(' guests at ',' osób po ',' чел. по ')+money(x.rate*100)+' · '+quoteLabel+' '+money(a.bill)+' · '+t('Target margin','Cel marży','Целевая маржа')+' '+pc(x.goal)+'.');
+result(a.ret);$('hero').className='hero '+(a.ok?'':'less');
+put('explain',t('Margin','Marża','Маржа')+' '+margin+' · '+(x.late?t('With late payment, cash above reserve: ','Przy opóźnieniu, środki ponad rezerwę: ','При задержке платежа остаток сверх резерва — '):t('After purchasing, cash above reserve: ','Nadwyżka ponad rezerwę po zakupach: ','После закупки остаток сверх резерва — '))+change(a.after)+'. '+(a.ok?t('Both targets are met.','Oba warunki spełnione.','Оба условия выполнены.'):!a.meets&&a.after<0?t('Both targets are missed.','Nie spełniamy obu warunków.','Не хватает и маржи, и аванса.'):a.meets?t('Increase the advance.','Zwiększ zaliczkę.','Нужно увеличить аванс.'):t('Margin is below target.','Marża poniżej celu.','Маржа ниже цели.')));
+dash(f+' · '+x.people+' × '+x.mat+' PLN',a.food,'base',a.cost);
+dash(w+' · '+x.staff+' × '+x.hours+' h'+((x.comm||x.bonus)?' + '+t('extras','dodatki','доплаты'):''),a.team,'promo',a.cost);
+dash(m,a.cost-a.team-a.food,'lost',a.cost);
+const action=$('presets').firstChild;
+action.disabled=a.ok||a.maxDisc<0||a.proposal>100;action.style.opacity=action.disabled?'.56':'1';
+put('q',a.maxDisc<0?t('Even full price misses the target','Pełna cena nie wystarcza','Даже полная цена ниже необходимой'):a.ok?t('This quote meets the targets','Oferta spełnia oba warunki','Смета проходит оба условия'):t('Try ','Sprawdź ','Проверить вариант — ')+pc(a.candidate)+t(' off, ',' rabatu, ',' скидки, ')+pc(a.proposal)+t(' advance',' zaliczki',' аванса'));
+put('why',t('Total cost: ','Koszt łączny: ','Себестоимость — ')+money(a.cost)+'. '+t('Minimum advance: ','Minimalna zaliczka: ','Минимальный аванс — ')+money(a.required)+'. '+(a.maxDisc<0?t('Review the price or costs.','Sprawdź cenę lub koszty.','Пересмотрите цену или расходы.'):t('Maximum whole-percent discount: ','Maksymalny rabat w pełnych procentach: ','Максимальная скидка в целых процентах — ')+pc(a.maxDisc)+'.'));
+para(quoteLabel,money(a.list)+' × '+pc(100-x.disc)+' = '+money(a.bill));
+para(t('Margin','Marża','Маржа'),'('+money(a.bill)+' − '+money(a.cost)+') ÷ '+money(a.bill)+' = '+margin+'.');
+para(t('Cash above reserve','Środki ponad rezerwę','Остаток сверх резерва'),money(x.free*100)+' + '+money(a.advance)+' − '+money(a.before)+' = '+change(a.after)+'.');
+para(t('Balance due','Pozostała płatność','Клиенту останется оплатить'),money(a.bill)+' − '+money(a.advance)+' = '+money(a.bill-a.advance)+'.');
+para('',t('The advance is part of the price. Adjust offer keeps as much of the requested discount as possible and raises the advance only if necessary.','Zaliczka jest częścią ceny. Dopasowanie zachowuje możliwie duży rabat i podnosi zaliczkę tylko w razie potrzeby.','Аванс входит в сумму заказа. Подбор сохраняет максимально возможную часть запрошенной скидки и при необходимости повышает аванс.'));
+}
+para(w,x.staff+' × '+x.hours+' × '+x.wage+' PLN + '+money(x.bonus*100)+' + '+pc(x.comm)+' × '+money(a.bill)+' = '+money(a.team)+'.');
+para('',t('All amounts are before tax. One event per shift. The cash test covers payments before the final collection only.','Wszystkie kwoty przed podatkami. Jedno wydarzenie na zmianę. Sprawdzamy rezerwę do chwili dopłaty klienta.','Суммы до налогов. Одна смена на заказ. Проверка резерва охватывает период до получения остатка от клиента.'));
+}
+function setup(){
+document.documentElement.lang=lang;$('lang').value=lang;
+empty(['primary','secondary','presets']);const beauty=mode==='beauty';
+for(const id of ['quote','team','beauty','rest']) $(id).setAttribute('aria-pressed',String(mode===id));
+put('cap',t('Offer simulator','Symulator promocji','Симулятор акций')+'  /  '+(beauty?t('Salon','Salon','Студия'):t('Restaurant','Restauracja','Ресторан')));
+put('print',t('Print','Drukuj','Печать'));put('reset',t('Reset','Przywróć','Сбросить'));
+put('mathTitle',t('Check the numbers','Sprawdź obliczenia','Как получились суммы'));
+put('model',t('Test a scenario','Zmień scenariusz','Изменить сценарий'));
+put('paramTitle',t('Costs and assumptions','Koszty i założenia','Затраты и допущения'));
+put('foot',t('Illustrative inputs · Calculated locally · No data saved or sent','Dane przykładowe · Obliczenia lokalne · Bez zapisu i wysyłania danych','Пример на условных данных · Расчёт на устройстве · Данные не сохраняются и не отправляются'));
+const extra=(x,k,label,min,max,step=5,suffix=' PLN')=>group(x,k,label,min,max,step,suffix,'secondary');
+put('quote',t('Estimate','Kosztorys','Смета'));put('team',t('Team','Zespół','Команда'));put('rest',t('Campaign','Kampania','Акция'));if(mode==='quote'||mode==='team'){eventSetup();paint();return}if(beauty){
+put('metric',t('Open slots only vs. regular price','Tylko wolne terminy a pełna cena','Скидка на окна по сравнению с полной ценой'));
+put('compare',t('One shift, three choices','Jedna zmiana, trzy opcje','Одна смена, три варианта'));
+group(b,'off',t('Discount','Rabat','Скидка'),0,50,1,'%');
+group(b,'n',t('Open slots filled with the offer','Zajęte wolne terminy z promocją','Сколько окон займут с акцией'),0,b.o,1,'');
+group(b,'w',t('Open slots filled without it','Zajęte wolne terminy bez promocji','Сколько окон займут без неё'),0,b.o,1,'');
+preset(t('Same demand','Ten sam popyt','Спрос одинаковый'),()=>b.w=b.n);
+preset(t('No full-price demand','Bez chętnych w pełnej cenie','Без акции никто не придёт'),()=>b.w=0);
+extra(b,'p',t('Price per visit','Cena wizyty','Цена визита'),100,600,5);
+extra(b,'c',t('Variable cost per visit','Koszt zmienny wizyty','Переменные затраты на визит'),0,95,1);
+extra(b,'f',t('Campaign cost','Koszt promocji','Расходы на акцию'),0,500,5);
+extra(b,'a',t('Existing bookings','Obecne rezerwacje','Уже записаны'),0,16,1,'');
+extra(b,'o',t('Open slots','Wolne terminy','Свободные окна'),1,8,1,'');
+put('note',t('Both offers fill the same number of open slots. Count completed visits only. Variable cost per visit is fixed here. Each offer pays the campaign cost once.','Obie promocje zajmują tyle samo wolnych terminów. Liczymy tylko zrealizowane wizyty. Koszt zmienny na wizytę jest stały. Koszt kampanii odejmujemy raz.','Для обоих вариантов скидки считаем одинаковый спрос. Учитываем состоявшиеся визиты. Затраты на один визит неизменны. Стоимость акции вычитаем один раз.'));
+}else{
+put('title',t('Should we repeat this offer?','Czy powtórzyć promocję?','Повторять ли акцию?'));
+put('subtitle',t('Two groups of 500 guests. One offer. Compare what each group leaves after costs over 30 days.','Dwie grupy po 500 gości. Jedna oferta. Porównaj, ile zostaje po kosztach po 30 dniach.','Две группы по 500 гостей. За 30 дней одна получила предложение, другая служила контролем.'));
+put('metric',t('Offer vs. control after campaign spend','Promocja a kontrola po kosztach kampanii','Разница с контролем после расходов на акцию'));
+put('compare',t('Paying guests and contribution','Płacący goście i marża pokrycia','Покупатели и маржинальный доход'));
+group(r,'pay',t('Payers with offer','Kupujący z promocją','Покупатели в группе акции'),0,500,1,'');
+group(r,'ad',t('Extra campaign spend','Dodatkowy koszt kampanii','Дополнительные расходы'),0,3000,10,' PLN');
+group(r,'u',t('Per payer with offer¹','Na kupującego z promocją¹','На покупателя по акции¹'),1,200,1,' PLN');
+preset(t('Break even','Próg pokrycia','До порога окупаемости'),()=>r.pay=Math.min(500,restCalc(r).needed));
+preset(t('No campaign fee','Bez opłat','Без затрат на запуск'),()=>r.ad=0);
+extra(r,'buy',t('Payers in control','Kupujący w grupie kontrolnej','Покупатели в контроле'),0,500,1,'');
+extra(r,'v',t('Per payer in control¹','Na kupującego w kontroli¹','На покупателя в контроле¹'),1,200,1);
+put('note',t('¹ Contribution per payer after variable costs and refunds, before promotion spend. Groups are disjoint and fully observed. This is a scenario comparison, not a forecast.','¹ Marża pokrycia na kupującego po kosztach zmiennych i zwrotach, przed wydatkami na kampanię. Grupy są rozłączne. Obie obserwowane przez pełne 30 dni. Wyniki to scenariusze.','¹ Маржинальный доход на покупателя после переменных затрат и возвратов, до расходов на запуск. Группы не пересекаются и наблюдались все 30 дней. Сравнение условное.'));
+}
+paint()
+}
+function paint(){
+empty(['rows','legend','formula']);
+if(mode==='quote'||mode==='team'){eventPaint();return}if(mode==='beauty'){
+let {list,full,rebate,unit,fee,base,limited,all,threshold,blanket,delta}=beautyCalc(b),{a,o,n,w,off}=b;
+result(delta);
+put('title',t('Is '+off+'% off worth it?','Czy rabat '+off+'% się opłaci?','Выгодна ли скидка '+off+'%?'));
+put('subtitle',t('Booked slots: '+a+' · Open slots: '+o+'. How many would fill at full price anyway?','Zajęte terminy: '+a+' · Wolne terminy: '+o+'. Ile z nich uda się zapełnić bez rabatu?','Записей на завтра — '+a+', свободных окон — '+o+'. Сколько из них займут и по полной цене?'));
+const left=money(n*unit),right=money(w*full+fee);
+put('explain',t('Open slots bring '+left+' after variable costs. Compare that with '+right+' from full-price demand and the campaign cost combined.','Wolne terminy po kosztach zmiennych dają '+left+'. Wizyty bez promocji po kosztach i wydatek na kampanię to razem '+right+'.','Окна по акции дают '+left+' после переменных затрат. Из них вычитаем '+money(w*full)+' за визиты, возможные и без скидки, и '+money(fee)+' за запуск.'));
+const fullLabel=t('Full price','Pełna cena','Без скидки'),allLabel=t('Discount for everyone','Rabat dla wszystkich','Скидка всем'),newLabel=t('Only open slots','Tylko wolne terminy','Только на свободные окна');
+row(fullLabel,base,null,[[a+w,'base'],[o-w,'']]);row(allLabel,all,all-base,[[off?a:0,'lost'],[off?0:a,'base'],[n,off?'promo':'base'],[o-n,'']]);row(newLabel,limited,delta,[[a,'base'],[n,off?'promo':'base'],[o-n,'']]);
+key('base',fullLabel);key('lost',t('Repriced booking','Przeceniona rezerwacja','Скидка на прежнюю запись'));key('promo',t('Offer','Promocja','По акции'));key('tile',t('Empty','Wolne','Свободно'));
+const need=x=>x===null||x>o?t('out of reach','poza zasięgiem','недостижимо'):x+' / '+o;
+put('q',t('Slots needed to match full price','Ile terminów potrzeba, by dorównać pełnej cenie?','Сколько окон нужно заполнить, чтобы догнать вариант без скидки'));
+put('why',newLabel+' — '+need(threshold)+'. '+allLabel+' — '+need(blanket)+'. '+(unit<=0?t('Each promotional visit leaves zero or less.','Każda wizyta promocyjna daje zero lub stratę.','Каждый визит по акции даёт ноль или убыток.'):t('Keeping existing prices protects '+money(a*rebate)+'.','Utrzymanie dotychczasowych cen chroni '+money(a*rebate)+'.','Сохраняя цену действующих записей, вы сохраняете '+money(a*rebate)+'.')));
+para(t('Per visit','Na wizytę','С визита'),money(list)+' − '+money(b.c*100)+' = '+money(full)+'. '+t('With discount','Po rabacie','Со скидкой')+' '+money(list-rebate)+' − '+money(b.c*100)+' = '+money(unit)+'.');
+para(fullLabel,(a+w)+' × '+fmt(full/100)+' = '+money(base));
+para(allLabel,(a+n)+' × '+fmt(unit/100)+' − '+fmt(fee/100)+' = '+money(all));
+para(newLabel,a+' × '+fmt(full/100)+' + '+n+' × '+fmt(unit/100)+' − '+fmt(fee/100)+' = '+money(limited));
+para('',t('Change the expected full-price demand to see when the decision reverses. Bookings are assumed to convert to completed visits.','Zmień liczbę wizyt bez promocji i sprawdź, kiedy decyzja się zmieni. Zakładamy realizację rezerwacji.','Измените спрос без скидки и проверьте, когда решение меняется. Предполагаем, что все записи состоятся.'));
+}else{
+const {base,net,delta,needed,gap}=restCalc(r),{buy,pay,u,v,ad}=r;
+result(delta);
+const diff=(gap>0?'+':'')+fmt(gap);
+put('explain',t('Conversion gap: '+diff+' pp. Each paying guest on the offer contributes '+money(100*u)+' before the campaign cost of '+money(100*ad)+'.','Różnica konwersji wynosi '+diff+' p.p. Marża pokrycia na kupującego to '+money(100*u)+' przed kosztem kampanii '+money(100*ad)+'.','Разница конверсий '+diff+' п. п. От каждого покупателя по акции остаётся '+money(100*u)+' до вычета общих расходов в '+money(100*ad)+'.'));
+const control=t('Control','Kontrola','Контроль'),offer=t('Offer','Promocja','Акция'),scale=Math.max(pay,buy,1);
+row(control+' · '+buy+' / 500 · '+pc(buy/5),base,null,[[buy,'base']],scale);
+row(offer+' · '+pay+' / 500 · '+pc(pay/5),net,delta,[[pay,delta>=0?'promo':'lost']],scale);
+key('base',t('Payers in control','Kupujący w kontroli','Покупатели в контроле'));key(delta>=0?'promo':'lost',t('Payers with offer','Kupujący z promocją','Покупатели по акции'));
+let step=$('presets').firstChild;step.disabled=needed>500;step.style.opacity=step.disabled?'.56':'1';put('q',t('Payers needed to match control: ','Próg wyrównania wyniku kontroli: ','Покупателей для достижения результата контроля — ')+needed);
+put('why',needed>500?t('The offer cannot break even with this group.','Ta grupa jest zbyt mała, by pokryć koszty.','В группе всего 500 человек. Достичь порога невозможно.'):t('At current volume, the maximum campaign spend to match control is ','Przy tej liczbie zakupów maksymalny koszt kampanii pozwalający dorównać kontroli wynosi ','При этом числе покупателей предельный бюджет для равенства с контролем составляет ')+(pay*u<buy*v?t('below zero. Even free promotion falls short.','poniżej zera. Nawet darmowa kampania nie wystarczy.','меньше нуля. Даже бесплатная кампания уступает контролю.'):money((pay*u-buy*v)*100)+'.'));
+para(control,buy+' × '+v+' = '+money(base));para(offer,pay+' × '+u+' − '+ad+' = '+money(net));
+para(t('Threshold','Próg','Порог'),'('+buy+' × '+v+' + '+ad+') ÷ '+u+' → '+needed);
+para('',t('Bars represent the number of people who paid. The money figures show contribution after campaign cost. The difference in one test is not a guarantee of future performance.','Paski pokazują liczbę płacących osób, a kwoty marżę pokrycia po koszcie kampanii. Pojedynczy test nie gwarantuje powtarzalnego wyniku.','Длина полос показывает число покупателей. Суммы отражают маржинальный доход после затрат на акцию. Разница в одном тесте не гарантирует повторения результата.'));
+}
+para('',t('All amounts are on a consistent net basis. Contribution is before fixed expenses and tax.','Kwoty netto. Marża pokrycia przed kosztami stałymi i podatkiem.','Все суммы приведены на единой базе без НДС. Показан маржинальный доход до постоянных расходов и налога на прибыль.'));
+}
+$('lang').onchange=e=>{lang=e.target.value;setup()};
+for(let k of ['quote','team','beauty','rest'])$(k).onclick=()=>{mode=k;setup()};
+$('reset').onclick=()=>{if(mode==='beauty')b={...b0};else if(mode==='rest')r={...r0};else quote={...q0};setup()};
+$('print').onclick=()=>window.print();
+let opened=[];window.addEventListener('beforeprint',()=>{opened=Array.from(document.querySelectorAll('details:not([open])'));opened.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+setup();
+</script></body></html>

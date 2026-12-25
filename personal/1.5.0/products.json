@@ -1,0 +1,89 @@
+{
+  "beauty": {
+    "name": "Beauty",
+    "desc": "Price salon services and packages, compare discounts, plan team costs and order supplies for booked visits.",
+    "short": "Salon prices and team costs",
+    "prompts": [
+      "Should I give 15% off four open slots if two might fill at full price?",
+      "Estimate a three-session package with materials, commission and a minimum hourly return.",
+      "How many supply packs should I buy for next week’s visits?"
+    ],
+    "roles": [
+      "Price a service or package",
+      "Plan team commissions",
+      "Order supplies by pack"
+    ],
+    "topics": {
+      "estimate": [
+        "Plan a salon or tattoo quote, treatment package, service discount, gift add-on or advance. Compare full-price demand and time per chair.",
+        "## Protect booked visits and time\n\nFor a single visit, include setup, service, reset, material cost and any share of the actual price. Report contribution per occupied hour. A package uses the stated mix of sessions and resources. Check each specialist, room and equipment window, including cleanup. A deposit is part of the price. Keep any prepaid but undelivered work separate. Do not rely on unused sessions or cancellations to make a package profitable.\n\nFor a promotion compare three cases: regular price, discount on all visits, discount confined to remaining openings. Use completed visits expected at full price even without the offer. Ask how many would have come anyway. Compare alternative plausible counts if unknown. Include displacement, new acquisition costs and offer expense once. Compute the additional visits needed to cover the discount and check whether those slots exist.\n\nIllustration only. Eight scheduled visits would pay 200 PLN each. Four slots remain. Variable cost per visit is 60. A 15% discount fills two slots, with no campaign cost. If none would otherwise fill, contributions are 1,120 regular, 1,100 for a blanket discount and 1,340 for the limited offer. With two more full-price visitors likely anyway, the alternative is 1,400. The limited discount now costs 60. For a three-session package costing 420 in total plus 20% commission on realized sales, a 30% target margin requires 840 before tax."
+      ],
+      "team-budget": [
+        "Budget salon wages, guaranteed pay, staff hours, artist commissions, service bonuses and labor cost against salon sales.",
+        "## Check the commission agreement\n\nDistinguish a percentage of eligible realized services from a share of the list price or retail sales. Clarify refunds, tips, deposits, product sales, redo appointments and split services. Compare one fixed shift, commission and guarantee only with supplied terms. Trace shared appointments once. A revenue share for a freelancer is a planning input, never a classification decision.\n\nIllustration only. Two people each work six paid hours at 40 PLN all-in. A single team commission of 15% on 2,000 PLN of eligible realized sales adds 300. Total cost is 780 per shift or 39% of sales. With a 35% ceiling, the shift exceeds it by 80. For ten such shifts use 7,800, not a second commission per person."
+      ],
+      "supplies": [
+        "Plan salon consumables, tattoo materials, reorder quantities, pack sizes, stock cover and supplier budgets against scheduled services.",
+        "## Match the recipe to the visit\n\nSeparate single-use items from reusable resources. Use supplied availability, expiry, usage and waste assumptions. Do not suggest reusing consumables, reducing safety supplies or changing clinical procedures. Flag missing safety-critical items for manual confirmation before accepting more appointments.\n\nIllustration only. For 18 visits using 2 units each, 11 usable on hand, 5 confirmed before the first visit and 4 reserve units, the shortage is 24. With packs of 10 at 30 PLN buy 3 packs for 90 PLN. End stock is 10 including the reserve. Another supplier offering 20 for 54 with a three-pack minimum would require 162 before freight."
+      ]
+    }
+  },
+  "rest": {
+    "name": "REST",
+    "desc": "Quote events, test restaurant discounts and deposits, budget shifts and turn menu demand into a shopping list.",
+    "short": "Event quotes and shift costs",
+    "prompts": [
+      "Quote an event for 40 at 150 PLN each. Can we give 10% off and still keep a 25% margin?",
+      "Plan the cost of 12 shifts with three people working eight hours at 40 PLN all-in.",
+      "Build a shopping list from portions, recipe yield, stock and supplier pack sizes."
+    ],
+    "roles": [
+      "Quote an event",
+      "Check staffing costs",
+      "Plan recipe purchases"
+    ],
+    "topics": {
+      "estimate": [
+        "Prepare restaurant catering and banquet estimates, client proposals, menu discounts, viable prices, advances and balances due.",
+        "## Quote an event the team can deliver\n\nConfirm headcount, guarantee, service style, venue, timing, kitchen capacity, reservations displaced, delivery, rentals and resource windows only when relevant. Split cost per guest from one-time costs. Use recipe consumption in the estimate and whole-pack purchases for cash. Check full-price alternative and one lower guest count if assumptions support it. Calculate minimum headcount using fixed cost divided by the positive contribution per guest after the target margin. Recheck step changes in staffing and kitchen capacity.\n\nIllustration only. Forty guests at 150 PLN, food 58 each, three people for eight hours at 40 all-in, other costs 800, no commission or tax in the example. Costs are 4,080. At 10% off sales are 5,400 and the 1,320 remainder is 24.44%. A 25% target needs 5,440. Maximum whole-percent discount is 9%. With 500 free above reserve, buying 2,320 of food before final collection needs a 1,820 advance. At 9% off and a 34% advance, sales are 5,460, the advance is 1,856.40 and final due is 3,603.60. If all costs precede final collection the required advance rises to 3,580 or 66% rounded up on 5,460. Do not apply 66% to a different total."
+      ],
+      "team-budget": [
+        "Estimate restaurant crew cost for hourly shifts, events, preparation, front of house, overtime, team bonuses and monthly labor targets.",
+        "## Build the roster budget\n\nGroup kitchen, floor, delivery, setup, closing and agency cover by nonoverlapping blocks. Use paid preparation and reset hours. A person assigned to two roles at the same time is a conflict. Treat additional cover as a separate incremental scenario. Use sales after discounts and refunds on the agreed basis. A planned shift and a timecard for the same shift belong to different columns.\n\nIllustration only. Three people × eight paid hours × 40 PLN all-in cost 960 PLN per shift. Twelve identical shifts cost 11,520. At 5,400 net sales per shift, labor uses 17.78%. A 25% budget leaves 4,680 over the month. One extra hour per person per shift adds 1,440 if the same rate applies. Check the actual rate before accepting overtime."
+      ],
+      "supplies": [
+        "Calculate restaurant ingredient purchases from covers, portions, yield, recipe mix, safety stock, supplier minimums and delivery windows.",
+        "## Translate covers into kitchen demand\n\nUse an explicit menu mix, portion weights and the recipe version for the service date. Separate raw and edible weight. Compare waste against the same basis. Only confirmed purchase receipts available before production count. Check storage and expiry before rounding up. A feasible purchase does not establish kitchen throughput.\n\nIllustration only. Eighty portions at 150 g usable per plate require 12 kg usable. With 80% yield buy against 15 kg raw demand. With 4 kg on hand, 2 kg arriving on time and 1 kg safety stock, shortage is 10 kg. Packs of 3 kg at 42 PLN require 4 packs, costing 168. End stock is 3 kg. If the delivery is late, shortage becomes 12 kg and four packs still suffice before considering timing."
+      ]
+    }
+  },
+  "leg": {
+    "name": "LEG",
+    "desc": "Compare project estimates with actuals, budget employer costs and test supplier, payroll and collection dates against a cash reserve.",
+    "short": "Budgets, pay dates and cash",
+    "prompts": [
+      "Compare my estimate with actual costs. Which line caused the overrun?",
+      "Build an employer cost budget by role and separate accrued costs from payments due.",
+      "What cash reserve do I need if a customer pays after payroll and suppliers?"
+    ],
+    "roles": [
+      "Explain a cost overrun",
+      "Plan employer costs",
+      "Check payment dates"
+    ],
+    "topics": {
+      "estimate": [
+        "Build and check a project estimate, compare planned versus actual costs, separate commitments from payments and size the advance.",
+        "## Explain overruns\n\nKeep original budget, approved changes, revised budget, incurred costs, open commitments and remaining uncommitted forecast in separate columns. Estimate at completion = incurred + outstanding commitments not yet incurred + remaining uncommitted work. Forecast overrun = estimate at completion − revised budget. Use explicit purchase order and invoice links. Exclude overlapping fulfilled amounts from commitments. Count payment of an already incurred invoice only in cash. If overlap is unknown give a range and list missing references. Separate a quote to a customer from the internal cost budget.\n\nFor each matched line use volume effect = (actual quantity − planned quantity) × planned rate and price effect = actual quantity × (actual rate − planned rate). Show additions and scope changes outside matched lines. Reconcile all components to the actual change and explain rounding.\n\nIllustration only. Initial budget 5,000 PLN plus 300 approved gives 5,300. Incurred cost 3,200 and a 2,000 order already invoiced for 800 within that cost leave 1,200 committed. Remaining unrelated work 1,100 makes 5,500 at completion and a projected 200 overrun. Paying the 800 invoice does not raise the forecast."
+      ],
+      "team-budget": [
+        "Prepare a payroll budget for bookkeeping by role and payroll date, employer cost, employer additions, gross pay and cash timing.",
+        "## Separate cost, liability and payment\n\nUse supplied payroll summaries by role. Reconcile period cost to known gross earnings plus distinct employer charges, one-time benefits and adjustments. A deduction from gross is not a second employer cost. Reconcile cash obligations only to supplied, disjoint payee categories and due dates. Exclude personal identifiers. If components and the total differ, show the unresolved amount. Never infer tax rates, statutory contributions or legal due dates.\n\nIllustration only. Gross cost 8,000 PLN plus stated employer-only additions 1,600 gives 9,600. If verified cash components are 6,000 to staff on day 1 and 3,600 to other recipients on day 5, total cash is 9,600. Do not also subtract 8,000 gross. A missing payment date blocks that day's cash conclusion but not the cost subtotal."
+      ],
+      "cash-plan": [
+        "Stress-test cash reserves, payroll and supplier dates, prepayments, delayed collections and a rolling 13-week cash calendar.",
+        "## Verify the link\n\nA receivable is open until there is evidence of allocation. Show the planned receipt date beside the actual evidence, never turn a forecast into a confirmed receipt. For a disputed or partial payment show both the conservative case and the case where the eligible payment clears. If a day ends above reserve while the payment order is unknown, explicitly leave the intraday question unresolved."
+      ]
+    }
+  }
+}

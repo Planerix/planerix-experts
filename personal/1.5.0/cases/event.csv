@@ -1,0 +1,2 @@
+venue,currency,guests,net_price_each,discount_pct,food_cost_each,shift_people,hours_each,all_in_hourly,other_costs,commission_pct,margin_target_pct,cash_above_reserve,advance_pct
+V1,PLN,40,150,10,58,3,8,40,800,0,25,500,30

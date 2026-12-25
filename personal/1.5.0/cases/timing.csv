@@ -1,0 +1,6 @@
+alias,currency,normal_day,late_day,inflow,outflow
+advance,PLN,1,1,1620,0
+supplies,PLN,2,2,0,2320
+remainder,PLN,3,5,3780,0
+team,PLN,4,4,0,960
+other,PLN,4,4,0,800
